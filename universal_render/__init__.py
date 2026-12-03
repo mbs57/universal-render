@@ -1,21 +1,22 @@
 # universal_render/__init__.py
 
 """
-universal_render: universal complex-script text rendering for Matplotlib.
+universal_render: automatic script-aware text for Matplotlib.
 
-Text is shaped through Qt's text stack (HarfBuzz), so scripts that
-Matplotlib's own text engine cannot shape — Bengali, Hindi, Tamil,
-Arabic, Thai, and other complex scripts — render correctly in titles,
-axis labels, tick labels, annotations, legends, and heatmap cells.
-Fonts are chosen automatically from each string's dominant Unicode
-script, with per-script fallback tables and glyph-coverage validation.
+Two rendering paths share one API:
+
+- Native (default on Matplotlib 3.11+ with libraqm): Matplotlib shapes
+  the text itself and keeps it as vector glyphs in PDF and SVG. This
+  package picks an ordered list of installed fonts that covers every
+  script run in each string, so labels do not fall back to boxes.
+- Qt (Matplotlib older than 3.11, or set_render_mode("qt")): text is
+  shaped by Qt's HarfBuzz stack, embedded as image artists, and placed
+  by a figure-level layout manager.
 
 Typical usage:
 
     import universal_render as ur
     import matplotlib.pyplot as plt
-
-    ur.init_renderer()
 
     fig, ax = plt.subplots()
     ax.plot([1, 2, 3], [3, 1, 4])
@@ -23,14 +24,16 @@ Typical usage:
     ur.set_multilingual_title(ax, "বাংলা শিরোনাম")     # Bengali
     ur.set_multilingual_xlabel(ax, "أشهر السنة")        # Arabic (RTL)
     ur.set_multilingual_ylabel(ax, "மாத விற்பனை")       # Tamil
-
     ur.set_multilingual_xticks(ax, [1, 2, 3], ["एक", "दो", "तीन"])  # Hindi
-    ur.text(ax, 0.5, 0.5, "ข้อความ Mixed 2026", coord="axes")       # Thai + Latin
-
     ur.apply_multilingual_layout(fig, auto=True)
+
+Or label a figure with plain Matplotlib calls and fix the fonts once:
+
+    ax.set_title("भारत 中国")
+    ur.apply_native_fonts(fig)
 """
 
-__version__ = "0.1.3"
+__version__ = "0.2.0"
 
 # ---------------------------------------------------------------------
 # Backend / environment
@@ -161,6 +164,22 @@ from .highlevel import (
 )
 
 # ---------------------------------------------------------------------
+# Native Matplotlib text (3.11+)
+# ---------------------------------------------------------------------
+
+from .native import (
+    apply_native_fonts,
+    configure_matplotlib,
+    get_render_mode,
+    list_native_fonts,
+    missing_native_glyphs,
+    native_font_families,
+    native_shaping_available,
+    register_native_font,
+    set_render_mode,
+)
+
+# ---------------------------------------------------------------------
 # Diagnostics / evaluation
 # ---------------------------------------------------------------------
 
@@ -269,6 +288,16 @@ __all__ = [
     "multilingual_heatmap",
     "set_language_font",
     "supported_languages",
+    # native Matplotlib text
+    "apply_native_fonts",
+    "configure_matplotlib",
+    "get_render_mode",
+    "list_native_fonts",
+    "missing_native_glyphs",
+    "native_font_families",
+    "native_shaping_available",
+    "register_native_font",
+    "set_render_mode",
     # diagnostics
     "SCRIPT_TEST_SAMPLES",
     "benchmark_render",

@@ -1,4 +1,4 @@
-﻿# universal_render/mpl_support.py
+# universal_render/mpl_support.py
 from __future__ import annotations
 
 from typing import Optional, Sequence, Tuple
@@ -15,7 +15,13 @@ from matplotlib.offsetbox import (
 )
 from matplotlib.patches import Patch, Rectangle
 
-from .layout import get_layout_manager
+from . import native as _native
+from .layout import (
+    DEFAULT_ZOOM,
+    _resolve_font_size as _layout_resolve_font_size,
+    get_layout_manager,
+    native_points as _native_points,
+)
 from .renderer import render_paragraph_qimage, render_text_qimage
 from .scripts import to_native_numerals
 
@@ -39,16 +45,64 @@ def _qimage_to_rgba_array(qimg: QImage) -> np.ndarray:
     return arr / 255.0
 
 
-def _resolve_font_size(fontsize, font_size, default):
+def _resolve_font_size(fontsize, font_size, default, zoom=None):
     """
-    Allow both Matplotlib-style `fontsize` and internal `font_size`.
-    Priority: explicit font_size > fontsize > default.
+    Qt render size in pixels. ``font_size`` is the legacy pixel size;
+    ``fontsize`` is Matplotlib points (or a size name); ``default`` is an
+    rcParams element kind such as "legend" or a size in points.
     """
-    if font_size is not None:
-        return font_size
-    if fontsize is not None:
-        return fontsize
-    return default
+    return _layout_resolve_font_size(fontsize, font_size, default, zoom)
+
+
+# ---------------------------------------------------------------------
+# Native Matplotlib text (Matplotlib >= 3.11 with libraqm)
+# ---------------------------------------------------------------------
+
+def _native_kwargs(text, fontsize=None, font_size=None, zoom=None,
+                   font_family=None, font_path=None, color=None,
+                   weight=None, italic=False, alpha=1.0):
+    kw = dict(_native.native_text_kwargs(text, font_family, font_path))
+    pts = _native_points(fontsize, font_size, zoom)
+    if pts is not None:
+        kw["fontsize"] = pts
+    if color is not None:
+        kw["color"] = color
+    if weight:
+        kw["fontweight"] = weight
+    if italic:
+        kw["fontstyle"] = "italic"
+    if alpha is not None and alpha != 1.0:
+        kw["alpha"] = alpha
+    return kw
+
+
+def _native_bbox(bg):
+    if bg in (None, "transparent", "none"):
+        return None
+    return dict(boxstyle="square,pad=0.2", facecolor=bg, edgecolor="none")
+
+
+def _native_tick_labels(ax, axis, positions, labels, fontsize, font_size,
+                        zoom, font_family, font_path, color, rotation, ha):
+    setter = ax.set_xticks if axis == "x" else ax.set_yticks
+    setter(list(positions), list(labels))
+    getter = ax.get_xticklabels if axis == "x" else ax.get_yticklabels
+    out = []
+    for t, s in zip(getter(), labels):
+        kw = _native_kwargs(s, fontsize, font_size, zoom, font_family,
+                            font_path, color)
+        t.set_fontfamily(kw["fontfamily"])
+        if "fontsize" in kw:
+            t.set_fontsize(kw["fontsize"])
+        if color is not None:
+            t.set_color(color)
+        if rotation:
+            t.set_rotation(rotation)
+            if axis == "x" and ha in (None, "center"):
+                t.set_horizontalalignment("right")
+                t.set_rotation_mode("anchor")
+        out.append(t)
+    return out
 
 
 def _resolve_xycoords(ax, coord: str):
@@ -339,6 +393,9 @@ def _build_collection_handle_box(handle, width=18, height=12):
 
 def _build_legend_handle_box(handle):
     from matplotlib.collections import Collection
+    from matplotlib.container import BarContainer
+    if isinstance(handle, BarContainer) and handle.patches:
+        return _build_patch_handle_box(handle.patches[0])
     if isinstance(handle, Line2D):
         return _build_line_handle_box(handle)
     if isinstance(handle, Patch):
@@ -402,6 +459,31 @@ def set_multilingual_legend(
     if len(handles) != len(labels):
         raise ValueError("handles and labels must have the same length")
 
+    if _native.use_native_path(font_path):
+        from matplotlib.font_manager import FontProperties
+        families = []
+        for s in labels + ([title] if title else []):
+            families.extend(_native.native_text_kwargs(s, font_family, font_path)["fontfamily"])
+        families = list(dict.fromkeys(families))
+        pts = _native_points(fontsize, font_size, zoom)
+        title_pts = _native_points(title_fontsize, title_font_size,
+                                   title_zoom if title_zoom is not None else zoom)
+        legend = ax.legend(
+            handles, labels, loc=loc, frameon=frameon,
+            prop=FontProperties(family=families, size=pts),
+            title=title,
+            title_fontproperties=FontProperties(family=families, size=title_pts),
+            borderpad=borderpad, labelspacing=labelspacing,
+            handletextpad=handletextpad, borderaxespad=borderaxespad,
+            facecolor=facecolor, edgecolor=edgecolor, framealpha=framealpha,
+        )
+        legend.set_zorder(zorder)
+        for t in legend.get_texts():
+            t.set_color(color)
+        if title:
+            legend.get_title().set_color(color if title_color is None else title_color)
+        return legend
+
     # Remove any native legend already present
     if getattr(ax, "legend_", None) is not None:
         try:
@@ -410,8 +492,9 @@ def set_multilingual_legend(
             pass
         ax.legend_ = None
 
-    fs = _resolve_font_size(fontsize, font_size, default=16)
-    title_fs = _resolve_font_size(title_fontsize, title_font_size, default=max(fs, 16))
+    fs = _resolve_font_size(fontsize, font_size, default="legend", zoom=zoom)
+    title_fs = _resolve_font_size(title_fontsize, title_font_size, default="legend",
+                                  zoom=title_zoom if title_zoom is not None else zoom)
     title_color = color if title_color is None else title_color
 
     row_boxes = []
@@ -612,6 +695,10 @@ def set_multilingual_title(
     or "right". ``weight``/``italic``/``alpha`` match Matplotlib text
     styling ("bold", True, 0..1).
     """
+    if _native.use_native_path(font_path):
+        return ax.set_title(text, loc=loc, zorder=zorder, **_native_kwargs(
+            text, fontsize, font_size, zoom, font_family, font_path, color,
+            weight, italic, alpha))
     manager = get_layout_manager(ax.figure)
     return manager.add_title(
         ax=ax,
@@ -653,6 +740,10 @@ def set_multilingual_xlabel(
     """
     Set a multilingual x-axis label using the layout manager.
     """
+    if _native.use_native_path(font_path):
+        return ax.set_xlabel(text, zorder=zorder, **_native_kwargs(
+            text, fontsize, font_size, zoom, font_family, font_path, color,
+            weight, italic, alpha))
     manager = get_layout_manager(ax.figure)
     return manager.add_xlabel(
         ax=ax,
@@ -693,6 +784,10 @@ def set_multilingual_ylabel(
     """
     Set a multilingual y-axis label using the layout manager.
     """
+    if _native.use_native_path(font_path):
+        return ax.set_ylabel(text, zorder=zorder, **_native_kwargs(
+            text, fontsize, font_size, zoom, font_family, font_path, color,
+            weight, italic, alpha))
     manager = get_layout_manager(ax.figure)
     return manager.add_ylabel(
         ax=ax,
@@ -734,6 +829,10 @@ def set_multilingual_suptitle(
     Set a multilingual suptitle for the whole figure, stacked above any
     per-axes titles.
     """
+    if _native.use_native_path(font_path):
+        return fig.suptitle(text, zorder=zorder, **_native_kwargs(
+            text, fontsize, font_size, zoom, font_family, font_path, color,
+            weight, italic, alpha))
     manager = get_layout_manager(fig)
     return manager.add_suptitle(
         fig=fig,
@@ -787,7 +886,18 @@ def multilingual_text(
     ``alpha`` (0..1), ``rotation`` (CCW degrees, any angle), and
     multiline strings containing ``\\n``.
     """
-    fs = _resolve_font_size(fontsize, font_size, default=18)
+    if _native.use_native_path(font_path):
+        kw = _native_kwargs(text, fontsize, font_size, zoom, font_family,
+                            font_path, color, weight, italic, alpha)
+        bbox = _native_bbox(bg)
+        if bbox is not None:
+            kw["bbox"] = bbox
+        if (coord or "data").lower() == "figure":
+            return ax.figure.text(x, y, text, ha=ha, va=va, rotation=rotation,
+                                  zorder=zorder, **kw)
+        return ax.text(x, y, text, ha=ha, va=va, rotation=rotation,
+                       transform=_resolve_xycoords(ax, coord), zorder=zorder, **kw)
+    fs = _resolve_font_size(fontsize, font_size, default="text", zoom=zoom)
 
     _, _, oi = _build_offset_image(
         text=text,
@@ -863,6 +973,21 @@ def annotate_multilingual(
     if textcoord is None:
         textcoord = coord
 
+    if _native.use_native_path(font_path):
+        kw = _native_kwargs(text, fontsize, font_size, zoom, font_family,
+                            font_path, color)
+        bbox = _native_bbox(bg)
+        if bbox is not None:
+            kw["bbox"] = bbox
+        artist = ax.annotate(
+            text, xy=xy, xytext=xytext,
+            xycoords=_resolve_xycoords(ax, coord),
+            textcoords=_resolve_xycoords(ax, textcoord),
+            ha=ha, va=va, arrowprops=arrowprops, zorder=zorder,
+            annotation_clip=False, **kw,
+        )
+        return {"text_artist": artist, "arrow_artist": artist}
+
     arrow_artist = None
     if arrowprops is not None:
         arrowprops = dict(arrowprops)
@@ -875,7 +1000,7 @@ def annotate_multilingual(
         # so points = img_px * zoom * 0.72 (dpi cancels).
         if "arrowstyle" in arrowprops and "shrinkA" not in arrowprops:
             try:
-                fs = _resolve_font_size(fontsize, font_size, default=18)
+                fs = _resolve_font_size(fontsize, font_size, default="text", zoom=zoom)
                 qimg = render_text_qimage(
                     text=text, font_family=font_family, font_path=font_path,
                     font_size=fs, color=color, bg=bg,
@@ -961,7 +1086,7 @@ def add_multilingual_cell_text(
     """
     Draw multilingual text at the center of a heatmap cell using axes coordinates.
     """
-    fs = _resolve_font_size(fontsize, font_size, default=22)
+    fs = _resolve_font_size(fontsize, font_size, default="text", zoom=zoom)
 
     x_axes = (col + 0.5) / cols
     if origin == "upper":
@@ -977,7 +1102,7 @@ def add_multilingual_cell_text(
         coord="axes",
         ha="center",
         va="center",
-        fontsize=fs,
+        font_size=fs,
         font_family=font_family,
         font_path=font_path,
         color=color,
@@ -1014,7 +1139,7 @@ def multilingual_paragraph(
     Place wrapped multilingual paragraph text as an image artist.
     Note: this is a free/manual artist, not layout-managed.
     """
-    fs = _resolve_font_size(fontsize, font_size, default=18)
+    fs = _resolve_font_size(fontsize, font_size, default="text", zoom=zoom)
 
     _, _, oi = _build_paragraph_offset_image(
         text=text,
@@ -1084,6 +1209,11 @@ def set_multilingual_xticks(
     if len(positions) != len(labels):
         raise ValueError("positions and labels must have the same length")
 
+    if _native.use_native_path(font_path):
+        return _native_tick_labels(ax, "x", positions, labels, fontsize,
+                                   font_size, zoom, font_family, font_path,
+                                   color, rotation, ha)
+
     manager = get_layout_manager(ax.figure)
     return manager.add_xticks(
         ax=ax,
@@ -1136,6 +1266,11 @@ def set_multilingual_yticks(
     if len(positions) != len(labels):
         raise ValueError("positions and labels must have the same length")
 
+    if _native.use_native_path(font_path):
+        return _native_tick_labels(ax, "y", positions, labels, fontsize,
+                                   font_size, zoom, font_family, font_path,
+                                   color, rotation, ha)
+
     manager = get_layout_manager(ax.figure)
     return manager.add_yticks(
         ax=ax,
@@ -1180,6 +1315,13 @@ def apply_multilingual_layout(
     Adjust figure margins to leave enough space for multilingual titles,
     axis labels, and managed multilingual tick labels.
     """
+    if _native.use_native_path():
+        # Native text takes part in Matplotlib's own layout engines.
+        if auto:
+            fig.tight_layout()
+        else:
+            fig.subplots_adjust(left=left, right=right, bottom=bottom, top=top)
+        return None
     manager = get_layout_manager(fig)
 
     if auto:

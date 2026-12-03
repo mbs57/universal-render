@@ -5,7 +5,7 @@
 <h1 align="center">universal-render</h1>
 
 <p align="center">
-  <b>Universal complex-script text rendering for Matplotlib and Seaborn, powered by Qt/HarfBuzz shaping.</b>
+  <b>Automatic script-aware fonts and complex-script text for Matplotlib and Seaborn.</b>
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-blue">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="Scripts" src="https://img.shields.io/badge/scripts%20verified-22-orange">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-34%20passing-brightgreen">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-47%20passing-brightgreen">
 </p>
 
 <p align="center">
@@ -23,32 +23,27 @@
 
 ---
 
-Matplotlib's text engine cannot shape complex scripts — Bengali conjuncts break apart, Arabic letters don't join, Tamil and Thai vowels land in the wrong place, and often all you get is tofu boxes (▯▯▯). `universal_render` routes text through Qt's shaping engine (HarfBuzz) and embeds the correctly shaped result into your figures, with **automatic script detection and per-script font fallback** — no font configuration needed.
+Complex-script labels in a figure need two things: the text must be **shaped** (Bengali conjuncts, Tamil and Thai vowel placement, Arabic joining and right-to-left order) and every character needs a **font** that contains it.
 
-## Before / After
+- **Matplotlib 3.11 and newer** shape text natively (libraqm, HarfBuzz, SheenBidi). They still draw only what the configured fonts contain, and the default font has no glyphs for most complex scripts, so labels come out as boxes (▯▯▯) until you name a suitable font for every script in every string.
+- **Matplotlib 3.10 and older** cannot shape. Even with the right font, letters appear in the wrong arrangement, and no warning is printed.
 
-Left: Matplotlib's own text engine. Right: the same text through `universal_render` — 22 scripts, same machine, zero configuration.
+`universal_render` covers both cases with one API:
+
+| Matplotlib | What `set_multilingual_*` does | Output |
+|---|---|---|
+| 3.11+ (default) | Detects the scripts in each string, picks an installed font for every script run, checks glyph coverage, adds a fallback for leftover characters such as punctuation, and passes the ordered list to Matplotlib | Native text, vector glyphs in PDF and SVG |
+| older, or `set_render_mode("qt")` | Shapes the text with Qt's HarfBuzz stack and places it with a figure-level layout manager | High-resolution image artists |
+
+## Before / after
+
+Left: Matplotlib with its default font. Right: the same strings through `universal_render`. 22 scripts, same machine, no font configuration.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/comparison_before_after.png" alt="Matplotlib default vs universal_render across 22 scripts" width="900">
+  <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/comparison_before_after.png" alt="Matplotlib default font vs universal_render across 22 scripts" width="900">
 </p>
 
-And it isn't just tofu: even with the *correct font installed*, Matplotlib (and, on Windows, mplcairo and Pillow — their official wheels ship without Raqm/HarfBuzz) silently renders complex scripts unshaped: Arabic unjoined, Bengali conjuncts split, with **zero warnings**. See [`evaluation/`](evaluation/) for the measured comparison.
-
-## ✨ Features
-
-- Automatic Unicode script detection (`detect_script`, `segment_runs`)
-- Per-script font fallback with glyph-coverage validation (`auto_font_fallback`)
-- Correct shaping for Indic (Bengali, Hindi, Tamil, Telugu, …), RTL (Arabic, Hebrew), Southeast Asian (Thai, Khmer, Lao, Myanmar), CJK, and more — **22 scripts verified** by the built-in `self_test()`
-- Mixed-script text: Bengali + English + numbers in one string
-- Native numerals for 16 scripts (`to_native_numerals(2026, "Bengali")` → `২০২৬`)
-- Drop-in replacements for titles, axis labels, tick labels, legends, annotations, and heatmap cell text
-- Matplotlib-style text options: `weight="bold"`, `italic=True`, `alpha=0.5`, `rotation=45` (any angle, including rotated tick labels), multiline `"\n"` strings, title `loc="left"/"center"/"right"`, and a proper figure `suptitle`
-- DPI-safe layout: titles, labels, and ticks stay correctly placed at any `savefig(dpi=..., bbox_inches="tight")`
-- Works headless (Colab/Kaggle/CI) via Qt offscreen mode
-- Drop-in `bangla_render` compatibility: `import universal_render.compat as br`
-
-## 🚀 Quick Example
+## Quick example
 
 ```python
 import matplotlib.pyplot as plt
@@ -57,24 +52,37 @@ import universal_render as ur
 fig, ax = plt.subplots()
 ax.plot([1, 2, 3], [3, 1, 4])
 
-ur.set_multilingual_title(ax, "বাংলা শিরোনাম")        # Bengali — font auto-selected
-ur.set_multilingual_xlabel(ax, "أشهر السنة")           # Arabic — shaped + RTL
+ur.set_multilingual_title(ax, "বাংলা শিরোনাম")        # Bengali, font chosen automatically
+ur.set_multilingual_xlabel(ax, "أشهر السنة (2026)")    # Arabic, right to left
 ur.set_multilingual_ylabel(ax, "மாத விற்பனை")          # Tamil
-
-ur.set_multilingual_xticks(ax, [1, 2, 3], ["एक", "दो", "तीन"])  # Hindi
+ur.set_multilingual_xticks(ax, [1, 2, 3], ["एक", "दो", "三"])  # Hindi and Chinese
 ur.apply_multilingual_layout(fig, auto=True)
 
-plt.savefig("plot.png", dpi=300)
+plt.savefig("plot.pdf")   # on Matplotlib 3.11+ the labels stay selectable text
+```
+
+Already labelled the figure with plain Matplotlib calls? Fix the fonts in one line (Matplotlib 3.11+):
+
+```python
+ax.set_title("বহুভাষিক / 多语言 / multilingual")
+ur.apply_native_fonts(fig)          # every label gets fonts that cover it
+```
+
+Or set one global font list for a set of strings or scripts:
+
+```python
+ur.configure_matplotlib(scripts=["Bengali", "Arabic", "Han"])
+ax.set_title("...")                 # plain Matplotlib calls now render correctly
 ```
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/line_plot_six_scripts.png" alt="Line plot with Bengali, Cyrillic, Tamil, Arabic, Hindi, Thai and English labels" width="640">
 </p>
 
-### One-call APIs
+### One-call helpers
 
 ```python
-# Label a whole plot at once — each string picks its own script's font
+# Label a whole plot at once; each string picks its own fonts
 ur.localize_axes(
     ax,
     title="বিক্রয় প্রতিবেদন ২০২৬",
@@ -83,7 +91,7 @@ ur.localize_axes(
     legend_labels=["পূর্বাভাস"],
 )
 
-# Annotated heatmap with native Bengali digits and auto text contrast
+# Annotated heatmap with native Bengali digits and automatic text contrast
 ur.multilingual_heatmap(
     ax, data, value_format=".2f", value_script="Bengali",
     row_labels=["ঢাকা", "চট্টগ্রাম", "খুলনা"],
@@ -91,8 +99,8 @@ ur.multilingual_heatmap(
     title="গুণমান ম্যাট্রিক্স",
 )
 
-# Verify this machine renders all 22 supported scripts
-ur.self_test()
+ur.native_font_families("भारत 中国")   # ['Nirmala UI', 'Microsoft YaHei'] on Windows
+ur.self_test()                          # per-script render check for this machine
 ```
 
 <p align="center">
@@ -100,19 +108,34 @@ ur.self_test()
   <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/styling_showcase.png" alt="Bold suptitle, left-aligned mixed-script title, rotated Bengali ticks" width="480">
 </p>
 
-## 📦 API Overview
+## Features
+
+- Unicode script detection and mixed-script run segmentation (`detect_script`, `segment_runs`)
+- Per-run font selection validated against each font's character map, with a coverage fallback for punctuation and symbols the script font lacks
+- Native Matplotlib text on 3.11+, Qt/HarfBuzz shaping on older versions, chosen automatically (`set_render_mode` to override)
+- Mixed scripts in one label, for example Hindi with Chinese, or Arabic with Latin and both digit systems
+- Native numerals for 16 scripts (`to_native_numerals(2026, "Bengali")` gives `২০২৬`)
+- Drop-in replacements for titles, axis labels, tick labels, legends, annotations and heatmap cell text, with Matplotlib's sizes and styling options (`fontsize`, `weight`, `italic`, `alpha`, `rotation`, `loc`)
+- Qt path: a layout manager that keeps labels placed at any `savefig(dpi=..., bbox_inches="tight")`
+- Works headless on Colab, Kaggle and CI
+- `bangla_render` compatibility: `import universal_render.compat as br`
+
+## API overview
 
 | Area | Functions |
 |---|---|
+| Native Matplotlib text (3.11+) | `native_font_families`, `apply_native_fonts`, `configure_matplotlib`, `missing_native_glyphs`, `native_shaping_available`, `set_render_mode`, `register_native_font` |
 | High-level (one call) | `localize_axes`, `multilingual_heatmap`, `multilingual_bar_labels`, `language_to_script`, `set_language_font`, `font_for_language`, `localized_numerals`, `supported_languages` |
 | Script detection | `detect_script`, `segment_runs`, `is_rtl_text`, `is_mixed_script`, `describe_text`, `to_native_numerals`, `script_direction` |
-| Fonts | `auto_font_fallback`, `find_font_for_script`, `set_script_font`, `register_font`, `validate_font`, `font_covers_text`, `coverage_report` |
-| Rendering | `render_text`, `render_text_array`, `render_mixed_text`, `render_paragraph`, `measure_text`, `set_render_defaults`, render cache controls |
+| Fonts (Qt) | `auto_font_fallback`, `find_font_for_script`, `resolve_fonts_for_runs`, `set_script_font`, `register_font`, `validate_font`, `font_covers_text`, `coverage_report` |
+| Rendering (Qt) | `render_text`, `render_text_array`, `render_mixed_text`, `render_paragraph`, `measure_text`, `set_render_defaults`, render cache controls |
 | Matplotlib | `set_multilingual_title/xlabel/ylabel/suptitle`, `set_multilingual_xticks/yticks/numeric_ticks`, `set_multilingual_legend`, `multilingual_text`, `annotate_multilingual`, `add_multilingual_cell_text`, `multilingual_paragraph`, `apply_multilingual_layout` |
-| Diagnostics / evaluation | `self_test` (per-script render check), `benchmark_render` (cold/warm latency), `save_comparison_figure` (before/after figure) |
-| bangla-render compat | `import universal_render.compat as br` — every `set_bangla_*` name works unchanged |
+| Diagnostics | `self_test`, `benchmark_render`, `save_comparison_figure` |
+| bangla-render compat | `import universal_render.compat as br`; every `set_bangla_*` name works unchanged |
 
-## 🌍 Supported Script Families
+Sizes: `fontsize=` is in points, as in Matplotlib. The older `font_size=` argument is a Qt pixel size drawn at 0.4 points per pixel and keeps working unchanged. With neither, labels use Matplotlib's rcParams sizes.
+
+## Supported script families
 
 | Family | Scripts (verified by `self_test()`) | Direction |
 |---|---|---|
@@ -122,52 +145,46 @@ ur.self_test()
 | East Asian | Han (Chinese), Hangul (Korean), Hiragana (Japanese) | LTR |
 | European | Latin, Greek, Cyrillic | LTR |
 
-Script *detection* additionally covers Katakana, Tibetan, Georgian, Armenian, and Ethiopic. One script serves many languages — `language_to_script()` maps ~60 language names.
+Detection also covers Katakana, Tibetan, Georgian, Armenian and Ethiopic. `language_to_script()` maps about 60 language names.
 
-## 📊 Evaluation
+## Evaluation
 
-[`evaluation/compare_backends.py`](evaluation/compare_backends.py) renders the same text with the same font file through every backend, so the shaping engine is the only variable. Findings on Windows (Python 3.11):
+On Windows with Matplotlib 3.11.1, rendering 22 scripts with Matplotlib's default font produced missing-glyph warnings for 16 of them. With the fonts `universal_render` selects, none did, and the median ink overlap with the Qt/HarfBuzz reference rose from 0.229 to 0.852.
 
-| Backend | Bengali | Arabic | Notes |
-|---|---|---|---|
-| `universal_render` | ✅ correct | ✅ correct | reference (Qt/HarfBuzz) |
-| Matplotlib, default font | ▯▯▯ tofu (104 warnings) | unjoined | at least it warns |
-| Matplotlib, correct font | broken conjuncts, **0 warnings** | unjoined, **0 warnings** | silent failure |
-| mplcairo 0.6.1 (pip wheel) | broken conjuncts, **0 warnings** | unjoined, **0 warnings** | wheel ships without Raqm |
-| Pillow (pip wheel) | — | — | `PIL.features.check("raqm")` → `False` |
+A portability check rendered three multilingual charts (a mixed-script line chart, a 4×4 Bengali heatmap and an Arabic and Latin bar chart) on Windows 11 and a clean Debian 13 install, comparing a hand-written per-system font list, automatic per-run selection and the Qt path. Automatic selection needed no font names from the caller. It surfaced one defect, a script font without parentheses on Debian, which the punctuation fallback now handles; a regression test reproduces it on any OS.
 
-## 🛠 Installation
+Historical note: on Matplotlib 3.10 the same-font comparison in [`evaluation/`](evaluation/) showed Bengali and Arabic rendered unshaped with zero warnings, and the Windows wheels of mplcairo and Pillow shipping without Raqm. That still holds for those versions and wheels.
+
+## Installation
 
 ```bash
 pip install universal-render
 ```
 
-Or try it without installing anything — the [demo notebook](notebooks/universal_render_demo.ipynb) runs on
+Or run the [demo notebook](notebooks/universal_render_demo.ipynb) on
 [Colab](https://colab.research.google.com/github/mbs57/universal-render/blob/master/notebooks/universal_render_demo.ipynb) or
-[Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/mbs57/universal-render/blob/master/notebooks/universal_render_demo.ipynb) with one click (on Kaggle, enable *Internet* in the notebook settings).
+[Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/mbs57/universal-render/blob/master/notebooks/universal_render_demo.ipynb) (on Kaggle, enable *Internet* in the notebook settings).
 
-Fonts: on Windows, everything works out of the box (Nirmala UI, Segoe UI, Leelawadee UI…). On Linux/Colab, install Noto fonts (`fonts-noto` / `fonts-noto-cjk`) — the fallback tables pick them up automatically. Verify any environment with:
+Fonts: Windows works out of the box (Nirmala UI, Segoe UI, Leelawadee UI and others). On Linux and Colab, install Noto fonts (`fonts-noto-core`, `fonts-noto-cjk`); the candidate tables pick them up automatically. PySide6 on a minimal Linux install also needs `libglib2.0-0`.
 
-```python
-import universal_render as ur
-ur.self_test()   # prints a per-script pass/fail table
-```
-
-## 🧪 Tests
+## Tests
 
 ```bash
-py tests/test_universal_render.py     # or: pytest tests/
+pytest tests/
 ```
+
+`tests/test_native.py` runs on Matplotlib 3.11+ and is skipped on older versions.
 
 ## Limitations
 
-- Text is embedded as high-resolution raster images; SVG/PDF exports contain images rather than selectable vector glyphs.
-- Arbitrary-angle rotated tick labels are center-anchored under their tick (Matplotlib anchors the label end).
-- Scripts requiring vertical layout (e.g. traditional Mongolian) are not supported.
+- Native path: each label gets one ordered font list, and Matplotlib picks a font per character cluster, so a cluster that mixes scripts (a combining mark from one script on a letter from another) cannot be split across fonts.
+- Native path: tick labels created later by a locator (for example after interactive zooming) keep their old fonts; set them with `ax.tick_params(labelfontfamily=ur.native_font_families(sample))`.
+- Qt path: text is embedded as high-resolution images, so PDF and SVG contain images rather than selectable glyphs, and rotated tick labels are centre-anchored under their tick.
+- Vertical writing modes (for example traditional Mongolian) are not supported.
 
 ## Citation
 
-If you use universal-render in academic work, please cite the bangla-render paper (SoftwareX) for now — a dedicated paper for the universal framework is in preparation.
+If you use universal-render in academic work, please cite the bangla-render paper for now: M. B. Shuvo, *bangla-render*, SoftwareX (2026), [doi:10.1016/j.softx.2026.102649](https://doi.org/10.1016/j.softx.2026.102649). A paper on the multilingual framework is in preparation.
 
 ## License
 

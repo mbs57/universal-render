@@ -16,6 +16,7 @@ Resolution order for a piece of text:
 from __future__ import annotations
 
 import os
+import unicodedata
 from dataclasses import dataclass, asdict, field
 from typing import Any, Dict, List, Optional, Sequence
 
@@ -219,6 +220,11 @@ def register_font(font_path: str) -> List[str]:
         raise RuntimeError(f"Qt failed to load font file: {path}")
 
     families = list(QFontDatabase.applicationFontFamilies(font_id))
+    try:  # make the file visible to native Matplotlib text as well
+        from .native import register_native_font
+        register_native_font(path)
+    except Exception:
+        pass
     _REGISTERED_FONT_FILES.append(path)
     _REGISTERED_FONT_FAMILIES[path] = families
     _RESOLVE_CACHE.clear()
@@ -367,7 +373,7 @@ def auto_font_fallback(text: str, preferred: Optional[str] = None) -> str:
 
 def resolve_fonts_for_runs(text: str) -> List[Dict[str, str]]:
     """
-    For mixed-script text, return one entry per script run with the font
+    For mixed-script text, return one entry per contiguous font run with the font
     that would be used: [{"text", "script", "family"}, ...].
 
     Rendering itself draws the whole string with the dominant-script
@@ -376,11 +382,37 @@ def resolve_fonts_for_runs(text: str) -> List[Dict[str, str]]:
     """
     out = []
     for run in segment_runs(text):
-        out.append({
-            "text": run.text,
-            "script": run.script,
-            "family": find_font_for_script(run.script, sample_text=run.text),
-        })
+        family = find_font_for_script(run.script, sample_text=run.text)
+        # Qt can merge another font while painting, but native consumers
+        # need an explicit fallback for punctuation in a script run.
+        common = {ch for ch in run.text if detect_char_script(ch) == COMMON
+                  and unicodedata.category(ch)[0] in "PNS"}
+        replacements = {}
+        if common:
+            primary = QRawFont.fromFont(QFont(family))
+            missing = {ch for ch in common if not primary.supportsCharacter(ord(ch))}
+            if missing:
+                installed = list_available_fonts()
+                preferred = SCRIPT_FONT_CANDIDATES.get("Latin", [])
+                candidates = dict.fromkeys([*preferred, *installed])
+                for candidate in candidates:
+                    if candidate not in installed or candidate == family:
+                        continue
+                    raw = QRawFont.fromFont(QFont(candidate))
+                    covered = {ch for ch in missing if raw.supportsCharacter(ord(ch))}
+                    replacements.update(dict.fromkeys(covered, candidate))
+                    missing -= covered
+                    if not missing:
+                        break
+        if not replacements:
+            out.append({"text": run.text, "script": run.script, "family": family})
+            continue
+        for ch in run.text:
+            selected = replacements.get(ch, family)
+            if out and out[-1]["script"] == run.script and out[-1]["family"] == selected:
+                out[-1]["text"] += ch
+            else:
+                out.append({"text": ch, "script": run.script, "family": selected})
     return out
 
 

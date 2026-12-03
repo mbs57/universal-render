@@ -18,7 +18,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+import pytest
+
 import universal_render as ur
+
+
+@pytest.fixture(autouse=True)
+def _qt_path():
+    """This suite covers the Qt raster path; tests/test_native.py covers
+    native Matplotlib text."""
+    previous = ur.set_render_mode("qt")
+    yield
+    ur.set_render_mode(previous)
 
 
 # ---------------------------------------------------------------------
@@ -121,19 +132,18 @@ def test_auto_font_fallback_covers_text():
 
 
 def test_explicit_family_honored():
-    assert ur.resolve_font(font_family="Arial") == "Arial"
+    family = ur.list_available_fonts()[0]
+    assert ur.resolve_font(font_family=family) == family
 
 
 def test_script_font_override():
-    original = ur.get_script_font("Bengali")
-    try:
-        ur.set_script_font("Bengali", "Nirmala UI")
-        assert ur.find_font_for_script("Bengali") == "Nirmala UI"
-    finally:
-        if original is None:
-            ur.set_script_font("Bengali", "Nirmala UI")  # harmless reset
-        else:
-            ur.set_script_font("Bengali", original)
+    from unittest.mock import patch
+    from universal_render import fonts
+
+    family = ur.list_available_fonts()[0]
+    with patch.dict(fonts._SCRIPT_FONT_OVERRIDES), patch.dict(fonts._RESOLVE_CACHE):
+        ur.set_script_font("Bengali", family)
+        assert ur.find_font_for_script("Bengali") == family
 
 
 def test_register_font_file():

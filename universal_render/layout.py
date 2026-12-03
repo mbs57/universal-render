@@ -78,10 +78,64 @@ def _remove_artist_safe(artist) -> None:
         pass
 
 
-def _resolve_font_size(fontsize, font_size, default):
-    if font_size is not None:  return font_size
-    if fontsize   is not None: return fontsize
-    return default
+# Qt renders at a pixel size and the image is drawn at ``zoom``; an
+# OffsetImage maps one image pixel to ``zoom`` points, so a label renders
+# at Matplotlib's size for ``fontsize`` points when px = points / zoom.
+DEFAULT_ZOOM = 0.40
+
+_RC_SIZE_KEYS = {
+    "title": "axes.titlesize",
+    "suptitle": "figure.titlesize",
+    "xlabel": "axes.labelsize",
+    "ylabel": "axes.labelsize",
+    "xticks": "xtick.labelsize",
+    "yticks": "ytick.labelsize",
+    "legend": "legend.fontsize",
+    "text": "font.size",
+}
+
+
+def size_in_points(size) -> float:
+    """Matplotlib font size (number or name such as "large") in points."""
+    from matplotlib.font_manager import FontProperties
+    return float(FontProperties(size=size).get_size_in_points())
+
+
+def default_points(kind_or_points) -> float:
+    """rcParams default size in points for an element kind, or a number."""
+    if isinstance(kind_or_points, (int, float)):
+        return float(kind_or_points)
+    import matplotlib
+    key = _RC_SIZE_KEYS.get(kind_or_points, "font.size")
+    value = matplotlib.rcParams.get(key)
+    if value is None:  # e.g. legend.title_fontsize defaults to None
+        value = matplotlib.rcParams["font.size"]
+    return size_in_points(value)
+
+
+def _resolve_font_size(fontsize, font_size, default, zoom=None):
+    """
+    Qt render size in pixels.
+
+    ``font_size`` is the legacy pixel size and is used as given.
+    ``fontsize`` follows Matplotlib: points or a size name. With neither,
+    the element's rcParams default applies, so unstyled labels match
+    native Matplotlib text.
+    """
+    if font_size is not None:
+        return font_size
+    z = zoom if zoom else DEFAULT_ZOOM
+    pts = size_in_points(fontsize) if fontsize is not None else default_points(default)
+    return pts / z
+
+
+def native_points(fontsize, font_size, zoom=None):
+    """Points for a native text call, or None for Matplotlib's default."""
+    if font_size is not None:
+        return float(font_size) * (zoom if zoom else DEFAULT_ZOOM)
+    if fontsize is not None:
+        return size_in_points(fontsize)
+    return None
 
 
 def _ensure_list(value) -> List[Any]:
@@ -417,12 +471,11 @@ class UniversalLayoutManager:
     # ── rendering ────────────────────────────────────────────────────
 
     def _default_fs(self, kind):
-        return {"title": 32, "xlabel": 26, "ylabel": 26,
-                "suptitle": 34, "xticks": 16, "yticks": 16}.get(kind, 24)
+        return kind  # resolved from rcParams by _resolve_font_size
 
     def _render_item_image(self, item):
         fs = _resolve_font_size(item.fontsize, item.font_size,
-                                self._default_fs(item.kind))
+                                self._default_fs(item.kind), item.zoom)
         q  = render_text_qimage(
             item.text, font_family=item.font_family, font_path=item.font_path,
             font_size=fs, color=item.color, bg="transparent",
@@ -437,7 +490,8 @@ class UniversalLayoutManager:
         return fs, q, img, rw, rh
 
     def _render_tick_image(self, g, label):
-        fs = _resolve_font_size(g.fontsize, g.font_size, self._default_fs(g.kind))
+        fs = _resolve_font_size(g.fontsize, g.font_size, self._default_fs(g.kind),
+                                g.zoom if g.zoom is not None else DEFAULT_ZOOM)
         q  = render_text_qimage(
             label, font_family=g.font_family, font_path=g.font_path,
             font_size=fs, color=g.color, bg=g.bg,

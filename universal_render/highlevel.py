@@ -133,10 +133,10 @@ def localize_axes(
     ytick_positions: Optional[Sequence[float]] = None,
     legend_labels: Optional[Sequence[str]] = None,
     legend_loc: str = "upper right",
-    title_size: int = 32,
-    label_size: int = 24,
-    tick_size: int = 16,
-    legend_size: int = 16,
+    title_size: Optional[float] = None,
+    label_size: Optional[float] = None,
+    tick_size: Optional[float] = None,
+    legend_size: Optional[float] = None,
     color: str = "black",
     font_family: Optional[str] = None,
     auto_layout: bool = True,
@@ -156,6 +156,9 @@ def localize_axes(
             xticklabels=["এক", "दो", "மூன்று"],
         )
 
+    Size arguments are legacy Qt pixel sizes (displayed at 0.4 points
+    per pixel); leave them as None to use Matplotlib's rcParams sizes.
+
     Returns a dict of the created artists, keyed by role.
     """
     artists: Dict[str, Any] = {}
@@ -174,7 +177,8 @@ def localize_axes(
         )
     if suptitle is not None:
         artists["suptitle"] = set_multilingual_suptitle(
-            ax.figure, suptitle, font_size=title_size + 2, color=color,
+            ax.figure, suptitle,
+            font_size=None if title_size is None else title_size + 2, color=color,
             font_family=font_family,
         )
 
@@ -226,9 +230,9 @@ def multilingual_heatmap(
     col_labels: Optional[Sequence[str]] = None,
     title: Optional[str] = None,
     cmap: str = "viridis",
-    cell_font_size: int = 24,
-    tick_font_size: int = 16,
-    title_font_size: int = 30,
+    cell_font_size: Optional[float] = None,
+    tick_font_size: Optional[float] = None,
+    title_font_size: Optional[float] = None,
     cell_color: str = "auto",
     colorbar: bool = True,
     value_format: Optional[str] = None,

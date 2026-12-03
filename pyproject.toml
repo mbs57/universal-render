@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "universal-render"
-version = "0.1.3"
-description = "Universal complex-script text rendering for Matplotlib and Seaborn using Qt/HarfBuzz shaping."
+version = "0.2.0"
+description = "Automatic script-aware fonts and complex-script text for Matplotlib and Seaborn: native shaping on Matplotlib 3.11+, Qt/HarfBuzz fallback for older versions."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
