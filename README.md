@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/banner.png" alt="universal-render: language names in 33 scripts, drawn as Matplotlib text with fonts chosen by universal-render" width="900">
 </p>
 
