@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [
-    { name = "Mrinal Basak Shuvo", email = "mbs.jr.2009@gmail.com" },
+    { name = "Mrinal Basak Shuvo", email = "mrinalbasak23@gmail.com" },
 ]
 keywords = [
     "matplotlib",
