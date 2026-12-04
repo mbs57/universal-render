@@ -50,89 +50,89 @@ except Exception as e:  # pragma: no cover
 
 SCRIPT_FONT_CANDIDATES: Dict[str, List[str]] = {
     "Bengali": [
-        "Nirmala UI", "Noto Sans Bengali", "Noto Serif Bengali",
+        "Nirmala UI", "Kohinoor Bangla", "Bangla Sangam MN", "Bangla MN", "Noto Sans Bengali", "Noto Serif Bengali",
         "SolaimanLipi", "Kalpurush", "Nikosh", "Vrinda", "Siyam Rupali",
         "Hind Siliguri", "Mukti", "Akaash", "Lohit Bengali",
     ],
     "Devanagari": [
-        "Nirmala UI", "Noto Sans Devanagari", "Noto Serif Devanagari",
+        "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "ITF Devanagari", "Devanagari MT", "Noto Sans Devanagari", "Noto Serif Devanagari",
         "Mangal", "Hind", "Lohit Devanagari", "Aparajita",
     ],
     "Tamil": [
-        "Nirmala UI", "Noto Sans Tamil", "Latha", "Vijaya", "Lohit Tamil",
+        "Nirmala UI", "Tamil Sangam MN", "Tamil MN", "Noto Sans Tamil", "Latha", "Vijaya", "Lohit Tamil",
     ],
     "Telugu": [
-        "Nirmala UI", "Noto Sans Telugu", "Gautami", "Vani", "Lohit Telugu",
+        "Nirmala UI", "Kohinoor Telugu", "Telugu Sangam MN", "Telugu MN", "Noto Sans Telugu", "Gautami", "Vani", "Lohit Telugu",
     ],
     "Kannada": [
-        "Nirmala UI", "Noto Sans Kannada", "Tunga", "Lohit Kannada",
+        "Nirmala UI", "Kannada Sangam MN", "Kannada MN", "Noto Sans Kannada", "Tunga", "Lohit Kannada",
     ],
     "Malayalam": [
-        "Nirmala UI", "Noto Sans Malayalam", "Kartika", "Lohit Malayalam",
+        "Nirmala UI", "Malayalam Sangam MN", "Malayalam MN", "Noto Sans Malayalam", "Kartika", "Lohit Malayalam",
     ],
     "Gujarati": [
-        "Nirmala UI", "Noto Sans Gujarati", "Shruti", "Lohit Gujarati",
+        "Nirmala UI", "Kohinoor Gujarati", "Gujarati Sangam MN", "Gujarati MT", "Noto Sans Gujarati", "Shruti", "Lohit Gujarati",
     ],
     "Gurmukhi": [
-        "Nirmala UI", "Noto Sans Gurmukhi", "Raavi", "Lohit Gurmukhi",
+        "Nirmala UI", "Gurmukhi Sangam MN", "Gurmukhi MN", "Mukta Mahee", "Noto Sans Gurmukhi", "Raavi", "Lohit Gurmukhi",
     ],
     "Odia": [
-        "Nirmala UI", "Noto Sans Oriya", "Kalinga", "Lohit Odia",
+        "Nirmala UI", "Oriya Sangam MN", "Oriya MN", "Noto Sans Oriya", "Kalinga", "Lohit Odia",
     ],
     "Sinhala": [
-        "Nirmala UI", "Noto Sans Sinhala", "Iskoola Pota",
+        "Nirmala UI", "Sinhala Sangam MN", "Sinhala MN", "Noto Sans Sinhala", "Iskoola Pota",
     ],
     "Arabic": [
-        "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic",
+        "Segoe UI", "Geeza Pro", "Al Nile", "Baghdad", "SF Arabic", "Noto Naskh Arabic", "Noto Sans Arabic",
         "Tahoma", "Traditional Arabic", "Arial",
     ],
     "Hebrew": [
-        "Segoe UI", "Noto Sans Hebrew", "David", "Tahoma", "Arial",
+        "Segoe UI", "Arial Hebrew", "Lucida Grande", "SF Hebrew", "Noto Sans Hebrew", "David", "Tahoma", "Arial",
     ],
     "Thai": [
-        "Leelawadee UI", "Noto Sans Thai", "Tahoma", "Angsana New",
+        "Leelawadee UI", "Thonburi", "Ayuthaya", "Sukhumvit Set", "Noto Sans Thai", "Tahoma", "Angsana New",
     ],
     "Lao": [
-        "Leelawadee UI", "Noto Sans Lao", "Lao UI", "DokChampa",
+        "Leelawadee UI", "Lao Sangam MN", "Lao MN", "Noto Sans Lao", "Lao UI", "DokChampa",
     ],
     "Khmer": [
-        "Leelawadee UI", "Noto Sans Khmer", "Khmer UI", "DaunPenh",
+        "Leelawadee UI", "Khmer Sangam MN", "Khmer MN", "Noto Sans Khmer", "Khmer UI", "DaunPenh",
     ],
     "Myanmar": [
-        "Myanmar Text", "Noto Sans Myanmar", "Padauk",
+        "Myanmar Text", "Myanmar Sangam MN", "Myanmar MN", "Noto Sans Myanmar", "Padauk",
     ],
     "Tibetan": [
-        "Microsoft Himalaya", "Noto Serif Tibetan", "Noto Sans Tibetan",
+        "Microsoft Himalaya", "Kailasa", "Noto Serif Tibetan", "Noto Sans Tibetan",
     ],
     "Ethiopic": [
-        "Ebrima", "Noto Sans Ethiopic", "Nyala",
+        "Ebrima", "Kefa", "Noto Sans Ethiopic", "Nyala",
     ],
     "Georgian": [
-        "Sylfaen", "Noto Sans Georgian", "Segoe UI",
+        "Sylfaen", "Helvetica Neue", "Noto Sans Georgian", "Segoe UI",
     ],
     "Armenian": [
-        "Sylfaen", "Noto Sans Armenian", "Segoe UI",
+        "Sylfaen", "Mshtakan", "Noto Sans Armenian", "Segoe UI",
     ],
     "Han": [
-        "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "SimSun",
+        "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Heiti SC", "STHeiti", "Songti SC", "Noto Sans CJK SC", "Noto Sans SC", "SimSun",
     ],
     "Hiragana": [
-        "Yu Gothic", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", "MS Gothic",
+        "Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", "MS Gothic",
     ],
     "Katakana": [
-        "Yu Gothic", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", "MS Gothic",
+        "Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", "MS Gothic",
     ],
     "Hangul": [
-        "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", "Gulim",
+        "Malgun Gothic", "Apple SD Gothic Neo", "AppleGothic", "Noto Sans CJK KR", "Noto Sans KR", "Gulim",
     ],
     "Greek": [
-        "Segoe UI", "Noto Sans", "Arial", "DejaVu Sans",
+        "Segoe UI", "Helvetica Neue", "Helvetica", "Noto Sans", "Arial", "DejaVu Sans",
     ],
     "Cyrillic": [
-        "Segoe UI", "Noto Sans", "Arial", "DejaVu Sans",
+        "Segoe UI", "Helvetica Neue", "Helvetica", "Noto Sans", "Arial", "DejaVu Sans",
     ],
     "Latin": [
-        "Segoe UI", "Noto Sans", "Arial", "DejaVu Sans",
+        "Segoe UI", "Helvetica Neue", "Helvetica", "Noto Sans", "Arial", "DejaVu Sans",
     ],
     COMMON: [
         "Segoe UI", "Noto Sans", "Arial", "DejaVu Sans",
@@ -354,10 +354,31 @@ def find_font_for_script(
         _cache_put(key, family)
         return family
 
-    # Nothing installed covers it; return the default and let Qt's own
-    # font merging find *some* glyph source at draw time.
-    _cache_put(key, _DEFAULT_FONT_FAMILY)
-    return _DEFAULT_FONT_FAMILY
+    # No listed candidate covers it: scan every installed family. This is
+    # what keeps macOS and unusual Linux setups working when the tables do
+    # not know the local font names.
+    if sample_text:
+        for family in list_available_fonts():
+            if family.startswith((".", "@")):
+                continue  # hidden system and vertical-writing faces
+            if font_covers_text(family, sample_text):
+                _cache_put(key, family)
+                return family
+
+    # Nothing covers it; return an installed default and let Qt's own font
+    # merging find some glyph source at draw time.
+    fallback = _installed_default_family()
+    _cache_put(key, fallback)
+    return fallback
+
+
+def _installed_default_family() -> str:
+    """The package default if installed, else the first installed Latin font."""
+    for family in [_DEFAULT_FONT_FAMILY, *SCRIPT_FONT_CANDIDATES["Latin"]]:
+        if family_exists(family):
+            return family
+    families = list_available_fonts()
+    return families[0] if families else _DEFAULT_FONT_FAMILY
 
 
 def auto_font_fallback(text: str, preferred: Optional[str] = None) -> str:

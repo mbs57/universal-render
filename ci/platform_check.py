@@ -44,6 +44,9 @@ def chart(mode):
     plt.close(fig)
     return sorted({str(w.message) for w in caught if "missing" in str(w.message).lower()})
 
+from matplotlib import font_manager
+report["font_families"] = sorted({f.name for f in font_manager.fontManager.ttflist})
+print("Matplotlib sees", len(report["font_families"]), "families")
 report["chart_warnings"] = {m: chart(m) for m in ("auto", "qt")}
 (out / f"report-{tag}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 miss = {k: v["missing"] for k, v in report["scripts"].items() if v["missing"]}

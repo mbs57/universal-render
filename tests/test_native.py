@@ -123,3 +123,13 @@ def test_qt_mode_still_available():
     assert not native.use_native_path()
     with pytest.raises(ValueError):
         ur.set_render_mode("bogus")
+
+
+def test_every_list_covers_latin_metrics_string():
+    """Matplotlib sizes each line by measuring "lp" with the label's font
+    list; a list without Latin coverage warns (seen with Ubuntu's Noto
+    Sans Thai)."""
+    from universal_render.diagnostics import SCRIPT_TEST_SAMPLES
+    for text in list(SCRIPT_TEST_SAMPLES.values()) + LABELS:
+        fams = ur.native_font_families(text)
+        assert ur.missing_native_glyphs("lp", fams) == [], (text, fams)

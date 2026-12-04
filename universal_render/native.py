@@ -277,6 +277,15 @@ def _families_cached(text: str, preferred: Optional[str]) -> tuple:
             if not missing:
                 break
 
+    # Matplotlib measures the string "lp" with the same font list to size
+    # every line of text, so the list must cover those two letters even
+    # when the label has no Latin (Ubuntu's Noto Sans Thai has none).
+    if not any(_family_covers(f, "lp") for f in chosen):
+        for family in _fallback_candidates():
+            if _family_covers(family, "lp"):
+                add(_installed_families()[family.strip().lower()])
+                break
+
     if not chosen:
         chosen.append(_BUNDLED_FAMILY)
     return tuple(chosen)

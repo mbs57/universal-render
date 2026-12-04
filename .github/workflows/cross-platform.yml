@@ -34,6 +34,7 @@ jobs:
           QT_QPA_PLATFORM: ${{ runner.os == 'Linux' && 'offscreen' || '' }}
         run: python -m pytest -q tests
       - name: Platform report
+        if: always()
         run: python ci/platform_check.py
       - uses: actions/upload-artifact@v4
         if: always()
