@@ -21,7 +21,6 @@ import numpy as np
 from .fonts import find_font_for_script, set_script_font
 from .scripts import detect_script, to_native_numerals
 from .mpl_support import (
-    add_multilingual_cell_text,
     apply_multilingual_layout,
     multilingual_text,
     set_multilingual_legend,
@@ -75,6 +74,33 @@ LANGUAGE_TO_SCRIPT: Dict[str, str] = {
     "georgian": "Georgian",
     "armenian": "Armenian",
     "amharic": "Ethiopic", "tigrinya": "Ethiopic",
+    # More languages written in the scripts above
+    "sindhi": "Arabic", "uyghur": "Arabic", "dari": "Arabic",
+    "kashmiri": "Arabic", "maithili": "Devanagari", "bhojpuri": "Devanagari",
+    "belarusian": "Cyrillic", "macedonian": "Cyrillic", "kyrgyz": "Cyrillic",
+    "tajik": "Cyrillic", "mongolian": "Cyrillic",
+    "malay": "Latin", "swahili": "Latin", "dutch": "Latin", "polish": "Latin",
+    # Right-to-left scripts besides Arabic and Hebrew
+    "syriac": "Syriac", "assyrian": "Syriac",
+    "dhivehi": "Thaana", "divehi": "Thaana", "maldivian": "Thaana",
+    "nko": "NKo", "n'ko": "NKo",
+    "samaritan": "Samaritan", "mandaic": "Mandaic",
+    "rohingya": "Hanifi_Rohingya",
+    "adlam": "Adlam",
+    # Other scripts (traditional or official script of the language)
+    "traditional mongolian": "Mongolian",
+    "cherokee": "Cherokee",
+    "inuktitut": "Canadian_Aboriginal", "cree": "Canadian_Aboriginal",
+    "santali": "Ol_Chiki",
+    "tamazight": "Tifinagh", "amazigh": "Tifinagh",
+    "yi": "Yi", "nuosu": "Yi",
+    "lisu": "Lisu", "vai": "Vai", "bamum": "Bamum",
+    "javanese": "Javanese", "balinese": "Balinese", "sundanese": "Sundanese",
+    "lepcha": "Lepcha", "limbu": "Limbu",
+    "tai le": "Tai_Le", "tai lue": "New_Tai_Lue", "lanna": "Tai_Tham",
+    "tai dam": "Tai_Viet",
+    "meitei": "Meetei_Mayek", "manipuri": "Meetei_Mayek",
+    "chakma": "Chakma", "osage": "Osage",
 }
 
 
@@ -137,7 +163,7 @@ def localize_axes(
     label_size: Optional[float] = None,
     tick_size: Optional[float] = None,
     legend_size: Optional[float] = None,
-    color: str = "black",
+    color: Optional[str] = None,
     font_family: Optional[str] = None,
     auto_layout: bool = True,
 ) -> Dict[str, Any]:
@@ -254,7 +280,11 @@ def multilingual_heatmap(
         Script-aware tick labels for the axes.
     cell_color:
         "auto" flips each cell's text between black/white based on the
-        cell's luminance; any other value is used as-is.
+        cell's drawn colour (norm and colormap applied); any other value
+        is used as-is.
+
+    Cells and ticks are placed from the image's extent and origin, so
+    ``imshow_kwargs`` such as ``origin="lower"`` or ``extent=`` work.
 
     Returns (im, artists_dict).
     """
@@ -279,41 +309,52 @@ def multilingual_heatmap(
 
     artists: Dict[str, Any] = {"cells": []}
 
+    # Cell centres in data coordinates, from the extent and origin that
+    # imshow actually used.
+    x0, x1, y0, y1 = im.get_extent()
+    origin = getattr(im, "origin", kwargs.get("origin", "upper"))
+    col_centres = [x0 + (j + 0.5) * (x1 - x0) / cols for j in range(cols)]
+    if origin == "upper":
+        row_centres = [y1 + (i + 0.5) * (y0 - y1) / rows for i in range(rows)]
+    else:
+        row_centres = [y0 + (i + 0.5) * (y1 - y0) / rows for i in range(rows)]
+
     if labels is not None:
         labels = np.asarray(labels, dtype=object)
         if labels.shape != data.shape:
             raise ValueError(
                 f"labels shape {labels.shape} != data shape {data.shape}"
             )
-        cmap_obj = im.get_cmap()
-        vmin, vmax = im.get_clim()
-        span = (vmax - vmin) or 1.0
+        from matplotlib.colors import to_rgba
+        background = to_rgba(ax.get_facecolor())
         for i in range(rows):
             for j in range(cols):
                 if cell_color == "auto":
-                    r, g, b, _ = cmap_obj((data[i, j] - vmin) / span)
+                    r, g, b, a = im.to_rgba(data[i, j])
+                    if a < 0.5:  # masked or NaN cell: the axes shows through
+                        r, g, b = background[:3]
                     luminance = 0.299 * r + 0.587 * g + 0.114 * b
                     color = "black" if luminance > 0.55 else "white"
                 else:
                     color = cell_color
-                artists["cells"].append(add_multilingual_cell_text(
-                    ax, i, j, str(labels[i, j]),
-                    rows=rows, cols=cols,
-                    font_size=cell_font_size, color=color,
+                artists["cells"].append(multilingual_text(
+                    ax, col_centres[j], row_centres[i], str(labels[i, j]),
+                    coord="data", ha="center", va="center",
+                    font_size=cell_font_size, color=color, zorder=6,
                 ))
 
-    ax.set_xticks(range(cols))
-    ax.set_yticks(range(rows))
+    ax.set_xticks(col_centres)
+    ax.set_yticks(row_centres)
     ax.set_xticklabels([])
     ax.set_yticklabels([])
 
     if col_labels is not None:
         artists["xticks"] = set_multilingual_xticks(
-            ax, list(range(cols)), list(col_labels), font_size=tick_font_size,
+            ax, col_centres, list(col_labels), font_size=tick_font_size,
         )
     if row_labels is not None:
         artists["yticks"] = set_multilingual_yticks(
-            ax, list(range(rows)), list(row_labels), font_size=tick_font_size,
+            ax, row_centres, list(row_labels), font_size=tick_font_size,
         )
     if title is not None:
         artists["title"] = set_multilingual_title(
@@ -335,7 +376,7 @@ def multilingual_bar_labels(
     bars=None,
     orientation: str = "vertical",
     font_size: int = 16,
-    color: str = "black",
+    color: Optional[str] = None,
     offset_frac: float = 0.02,
 ):
     """

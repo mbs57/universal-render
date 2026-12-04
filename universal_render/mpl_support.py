@@ -54,6 +54,36 @@ def _resolve_font_size(fontsize, font_size, default, zoom=None):
     return _layout_resolve_font_size(fontsize, font_size, default, zoom)
 
 
+def _style_color(color, kind="text"):
+    """
+    The colour to draw with on the Qt path. ``None`` means "what the
+    active Matplotlib style uses for this kind of text", so labels follow
+    style sheets such as dark_background just as native text does.
+    """
+    if color is not None:
+        return color
+    import matplotlib as mpl
+    from matplotlib.colors import is_color_like
+    rc = mpl.rcParams
+    c = rc["text.color"]
+    if kind == "title":
+        c = rc["axes.titlecolor"]
+    elif kind == "label":
+        c = rc["axes.labelcolor"]
+    elif kind in ("xtick", "ytick"):
+        c = rc[f"{kind}.labelcolor"]
+        if c == "inherit":
+            c = rc[f"{kind}.color"]
+    elif kind == "legend":
+        c = rc["legend.labelcolor"]
+    # "auto", "None" (the legend.labelcolor default, which Matplotlib
+    # would read as transparent) and per-handle values such as
+    # "linecolor" have no single colour; use the text colour for them.
+    unset = c is None or (isinstance(c, str)
+                          and c.lower() in ("none", "auto", "inherit"))
+    return rc["text.color"] if unset or not is_color_like(c) else c
+
+
 # ---------------------------------------------------------------------
 # Native Matplotlib text (Matplotlib >= 3.11 with libraqm)
 # ---------------------------------------------------------------------
@@ -96,11 +126,17 @@ def _native_tick_labels(ax, axis, positions, labels, fontsize, font_size,
             t.set_fontsize(kw["fontsize"])
         if color is not None:
             t.set_color(color)
+        if axis == "x":
+            align = ha or "center"
+            if rotation and align == "center":
+                # slanted labels end (or start, for negative angles) at the tick
+                align = "right" if rotation > 0 else "left"
+        else:
+            align = ha or "right"
+        t.set_horizontalalignment(align)
         if rotation:
             t.set_rotation(rotation)
-            if axis == "x" and ha in (None, "center"):
-                t.set_horizontalalignment("right")
-                t.set_rotation_mode("anchor")
+            t.set_rotation_mode("anchor")
         out.append(t)
     return out
 
@@ -289,6 +325,32 @@ def _build_legend_text_box(
     return oi
 
 
+def _plotted_handles(ax):
+    """Every artist a legend could show, in the order ax.legend() uses."""
+    try:
+        from matplotlib.legend import _get_legend_handles
+        return list(_get_legend_handles([ax]))
+    except Exception:  # private helper changed: approximate it
+        in_containers = {id(a) for c in ax.containers for a in c}
+        artists = [*ax.lines, *ax.patches, *ax.collections]
+        return [*ax.containers,
+                *[a for a in artists if id(a) not in in_containers]]
+
+
+def _legend_frame_colors(ax, facecolor, edgecolor):
+    import matplotlib as mpl
+    rc = mpl.rcParams
+    if facecolor is None:
+        facecolor = rc["legend.facecolor"]
+        if facecolor == "inherit":
+            facecolor = rc["axes.facecolor"]
+    if edgecolor is None:
+        edgecolor = rc["legend.edgecolor"]
+        if edgecolor == "inherit":
+            edgecolor = rc["axes.edgecolor"]
+    return facecolor, edgecolor
+
+
 def _build_line_handle_box(handle, width=34, height=18):
     """
     Create a simple legend handle sample for Line2D.
@@ -415,7 +477,7 @@ def set_multilingual_legend(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     bg="transparent",
     padding=8,
     scale=1.0,
@@ -429,8 +491,8 @@ def set_multilingual_legend(
     labelspacing=0.35,
     handletextpad=0.6,
     borderaxespad=0.5,
-    facecolor="white",
-    edgecolor="0.8",
+    facecolor=None,
+    edgecolor=None,
     framealpha=0.95,
     zorder=8,
 ):
@@ -446,18 +508,29 @@ def set_multilingual_legend(
     labels:
         multilingual legend label strings.
     handles:
-        Optional artist handles. If None, uses ax.get_legend_handles_labels().
+        Optional artist handles. If None, the labelled artists of ``ax``
+        are used when there is one per label; otherwise every plotted
+        artist in drawing order, as ``ax.legend(labels)`` does.
     loc:
         Legend location, similar to matplotlib legend loc.
+    facecolor, edgecolor:
+        Frame colours; None follows rcParams["legend.facecolor"] and
+        rcParams["legend.edgecolor"].
     """
+    labels = list(labels)
     if handles is None:
         handles, _ = ax.get_legend_handles_labels()
-
+        if len(handles) != len(labels):
+            handles = _plotted_handles(ax)
+            if len(handles) > len(labels):
+                handles = handles[:len(labels)]
     handles = list(handles)
-    labels = list(labels)
 
     if len(handles) != len(labels):
-        raise ValueError("handles and labels must have the same length")
+        raise ValueError(
+            f"{len(labels)} legend labels but {len(handles)} artists to label; "
+            f"pass handles= explicitly"
+        )
 
     if _native.use_native_path(font_path):
         from matplotlib.font_manager import FontProperties
@@ -478,11 +551,15 @@ def set_multilingual_legend(
             facecolor=facecolor, edgecolor=edgecolor, framealpha=framealpha,
         )
         legend.set_zorder(zorder)
-        for t in legend.get_texts():
-            t.set_color(color)
-        if title:
+        if color is not None:
+            for t in legend.get_texts():
+                t.set_color(color)
+        if title and (title_color or color) is not None:
             legend.get_title().set_color(color if title_color is None else title_color)
         return legend
+
+    color = _style_color(color, "legend")
+    facecolor, edgecolor = _legend_frame_colors(ax, facecolor, edgecolor)
 
     # Remove any native legend already present
     if getattr(ax, "legend_", None) is not None:
@@ -582,7 +659,7 @@ def set_multilingual_numeric_ticks(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     bg="transparent",
     padding=8,
     scale=1.0,
@@ -677,7 +754,7 @@ def set_multilingual_title(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     padding=10,
     scale=1.0,
     zoom=0.40,
@@ -699,6 +776,7 @@ def set_multilingual_title(
         return ax.set_title(text, loc=loc, zorder=zorder, **_native_kwargs(
             text, fontsize, font_size, zoom, font_family, font_path, color,
             weight, italic, alpha))
+    color = _style_color(color, "title")
     manager = get_layout_manager(ax.figure)
     return manager.add_title(
         ax=ax,
@@ -727,7 +805,7 @@ def set_multilingual_xlabel(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     padding=10,
     scale=1.0,
     zoom=0.40,
@@ -744,6 +822,7 @@ def set_multilingual_xlabel(
         return ax.set_xlabel(text, zorder=zorder, **_native_kwargs(
             text, fontsize, font_size, zoom, font_family, font_path, color,
             weight, italic, alpha))
+    color = _style_color(color, "label")
     manager = get_layout_manager(ax.figure)
     return manager.add_xlabel(
         ax=ax,
@@ -771,7 +850,7 @@ def set_multilingual_ylabel(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     padding=10,
     scale=1.0,
     zoom=0.40,
@@ -788,6 +867,7 @@ def set_multilingual_ylabel(
         return ax.set_ylabel(text, zorder=zorder, **_native_kwargs(
             text, fontsize, font_size, zoom, font_family, font_path, color,
             weight, italic, alpha))
+    color = _style_color(color, "label")
     manager = get_layout_manager(ax.figure)
     return manager.add_ylabel(
         ax=ax,
@@ -815,7 +895,7 @@ def set_multilingual_suptitle(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     padding=10,
     scale=1.0,
     zoom=0.40,
@@ -833,6 +913,7 @@ def set_multilingual_suptitle(
         return fig.suptitle(text, zorder=zorder, **_native_kwargs(
             text, fontsize, font_size, zoom, font_family, font_path, color,
             weight, italic, alpha))
+    color = _style_color(color, "text")
     manager = get_layout_manager(fig)
     return manager.add_suptitle(
         fig=fig,
@@ -866,7 +947,7 @@ def multilingual_text(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     bg="transparent",
     padding=10,
     scale=1.0,
@@ -897,6 +978,7 @@ def multilingual_text(
                                   zorder=zorder, **kw)
         return ax.text(x, y, text, ha=ha, va=va, rotation=rotation,
                        transform=_resolve_xycoords(ax, coord), zorder=zorder, **kw)
+    color = _style_color(color, "text")
     fs = _resolve_font_size(fontsize, font_size, default="text", zoom=zoom)
 
     _, _, oi = _build_offset_image(
@@ -953,7 +1035,7 @@ def annotate_multilingual(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     bg="transparent",
     padding=10,
     scale=1.0,
@@ -988,6 +1070,7 @@ def annotate_multilingual(
         )
         return {"text_artist": artist, "arrow_artist": artist}
 
+    color = _style_color(color, "text")
     arrow_artist = None
     if arrowprops is not None:
         arrowprops = dict(arrowprops)
@@ -1075,7 +1158,7 @@ def add_multilingual_cell_text(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     bg="transparent",
     padding=10,
     scale=1.0,
@@ -1125,7 +1208,7 @@ def multilingual_paragraph(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     bg="transparent",
     margin=12,
     scale=1.0,
@@ -1139,6 +1222,7 @@ def multilingual_paragraph(
     Place wrapped multilingual paragraph text as an image artist.
     Note: this is a free/manual artist, not layout-managed.
     """
+    color = _style_color(color, "text")
     fs = _resolve_font_size(fontsize, font_size, default="text", zoom=zoom)
 
     _, _, oi = _build_paragraph_offset_image(
@@ -1188,7 +1272,7 @@ def set_multilingual_xticks(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     bg="transparent",
     padding=8,
     scale=1.0,
@@ -1214,6 +1298,7 @@ def set_multilingual_xticks(
                                    font_size, zoom, font_family, font_path,
                                    color, rotation, ha)
 
+    color = _style_color(color, "xtick")
     manager = get_layout_manager(ax.figure)
     return manager.add_xticks(
         ax=ax,
@@ -1246,7 +1331,7 @@ def set_multilingual_yticks(
     font_size=None,
     font_family=None,
     font_path=None,
-    color="black",
+    color=None,
     bg="transparent",
     padding=8,
     scale=1.0,
@@ -1271,6 +1356,7 @@ def set_multilingual_yticks(
                                    font_size, zoom, font_family, font_path,
                                    color, rotation, ha)
 
+    color = _style_color(color, "ytick")
     manager = get_layout_manager(ax.figure)
     return manager.add_yticks(
         ax=ax,
@@ -1316,7 +1402,14 @@ def apply_multilingual_layout(
     axis labels, and managed multilingual tick labels.
     """
     if _native.use_native_path():
-        # Native text takes part in Matplotlib's own layout engines.
+        # Native text takes part in Matplotlib's own layout engines. A
+        # figure made with layout="constrained" (or "compressed", "tight")
+        # already places it at draw time; replacing that engine would
+        # warn and lose its colorbar and spacing handling.
+        from matplotlib.layout_engine import PlaceHolderLayoutEngine
+        engine = fig.get_layout_engine()
+        if engine is not None and not isinstance(engine, PlaceHolderLayoutEngine):
+            return None
         if auto:
             fig.tight_layout()
         else:
@@ -1326,13 +1419,24 @@ def apply_multilingual_layout(
 
     if auto:
         manager.update_layout()
-        manager.auto_adjust_margins(
-            min_left=min_left,
-            min_right=min_right,
-            min_bottom=min_bottom,
-            min_top=min_top,
-        )
-        manager.update_layout()
+        # Labels that do not fit are clamped at the figure edge while they
+        # are measured, so one pass can reserve too little room (an x label
+        # under tall tick labels on a short figure). Measure again until
+        # the margins settle; figures that fit settle on the second pass.
+        for _ in range(4):
+            sp = fig.subplotpars
+            before = (sp.left, sp.right, sp.bottom, sp.top)
+            manager.auto_adjust_margins(
+                min_left=min_left,
+                min_right=min_right,
+                min_bottom=min_bottom,
+                min_top=min_top,
+            )
+            manager.update_layout()
+            sp = fig.subplotpars
+            after = (sp.left, sp.right, sp.bottom, sp.top)
+            if max(abs(a - b) for a, b in zip(before, after)) < 1e-3:
+                break
         return manager
 
     fig.subplots_adjust(

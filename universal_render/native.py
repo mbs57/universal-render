@@ -35,7 +35,13 @@ from typing import Dict, Iterable, List, Optional, Sequence, Set
 import matplotlib
 from matplotlib import font_manager
 
-from .scripts import COMMON, INHERITED, detect_char_script, segment_runs
+from .scripts import (
+    COMMON,
+    INHERITED,
+    detect_char_script,
+    is_default_ignorable,
+    segment_runs,
+)
 
 # Matplotlib's bundled family: always installed, covers Latin, Greek,
 # Cyrillic, Hebrew, basic Arabic and most punctuation.
@@ -142,6 +148,7 @@ def _clear_caches() -> None:
     _installed_families.cache_clear()
     _family_path.cache_clear()
     _charmap.cache_clear()
+    _loads_glyphs.cache_clear()
     _families_cached.cache_clear()
 
 
@@ -185,53 +192,121 @@ def _family_covers(family: str, chars: Iterable[str]) -> bool:
     return all(ord(ch) in cmap for ch in chars)
 
 
+def _hinting_flag():
+    # The flags the Agg backend loads glyphs with (PNG output and screens).
+    try:
+        from matplotlib.backends.backend_agg import get_hinting_flag
+        return get_hinting_flag()
+    except Exception:  # pragma: no cover
+        return None
+
+
+@lru_cache(maxsize=2048)
+def _loads_glyphs(path: str, sample: str, flags) -> bool:
+    """
+    True if FreeType can load and lay out ``sample`` from ``path`` with
+    the given hinting flags. Some fonts cover a script in their character
+    map but fail here (Windows' Mongolian Baiti under Matplotlib 3.11's
+    default hinting), and one such font in a family list makes the whole
+    figure fail to draw.
+    """
+    from matplotlib.ft2font import FT2Font
+    try:
+        font = FT2Font(path)
+        font.set_size(12, 72)
+        if flags is None:
+            font.set_text(sample, 0.0)
+        else:
+            font.set_text(sample, 0.0, flags=flags)
+        return True
+    except Exception:
+        return False
+
+
+def _family_draws(family: str, chars: Iterable[str]) -> bool:
+    """Covers every character in ``chars`` and can actually draw them."""
+    chars = list(chars)
+    if not _family_covers(family, chars):
+        return False
+    sample = "".join(dict.fromkeys(chars))[:16] or "l"
+    return _loads_glyphs(_family_path(family), sample, _hinting_flag())
+
+
 def _needs_glyph(ch: str) -> bool:
-    # Whitespace, controls and format characters (ZWJ, ZWNJ, bidi marks)
-    # are handled by the shaper and need no glyph of their own.
-    cat = unicodedata.category(ch)
-    return not (ch.isspace() or cat[0] in "CZ")
+    """
+    True if ``ch`` must be drawn from some font's character map.
+
+    Whitespace, controls, format characters (ZWJ, ZWNJ, bidi marks) and
+    other default-ignorable code points such as variation selectors are
+    consumed by the shaper and need no glyph of their own. Private-use
+    characters (icon fonts) and code points newer than Python's Unicode
+    database do need one.
+    """
+    if ch.isspace() or is_default_ignorable(ch):
+        return False
+    return unicodedata.category(ch) not in ("Cc", "Cf", "Cs", "Zl", "Zp", "Zs")
+
+
+# path -> family for files already given to Matplotlib's font manager.
+# FontManager.addfont() appends a new entry on every call, so labelling
+# functions that pass the same font_path many times must not repeat it.
+_REGISTERED_NATIVE: Dict[str, Optional[str]] = {}
 
 
 def register_native_font(font_path: str) -> Optional[str]:
     """
     Add a font file to Matplotlib's font manager and return its family.
+
+    Registering the same file again is a no-op that returns the family.
     """
     path = os.path.abspath(os.path.expanduser(font_path))
+    if path in _REGISTERED_NATIVE:
+        return _REGISTERED_NATIVE[path]
     if not os.path.isfile(path):
         raise FileNotFoundError(f"Font file not found: {path}")
     font_manager.fontManager.addfont(path)
     _clear_caches()
     try:
-        return font_manager.FontProperties(fname=path).get_name()
+        family = font_manager.FontProperties(fname=path).get_name()
     except Exception:  # pragma: no cover
-        return None
+        family = None
+    _REGISTERED_NATIVE[path] = family
+    return family
 
 
 # ---------------------------------------------------------------------
 # Family selection
 # ---------------------------------------------------------------------
 
-def _candidates_for_script(script: str) -> List[str]:
+def _candidates_for_script(script: str, context: str = "") -> List[str]:
+    """
+    Candidate families for one script run. ``context`` is the whole
+    string: Han runs in text that also has kana or Hangul try Japanese
+    or Korean fonts first, so kanji and hanja get the regional glyph
+    forms and match the font of the surrounding text.
+    """
     # Imported lazily: fonts.py imports Qt classes when it is loaded, and
     # importing it must stay cheap for native-only users.
-    from .fonts import SCRIPT_FONT_CANDIDATES, _SCRIPT_FONT_OVERRIDES
-    out: List[str] = []
-    override = _SCRIPT_FONT_OVERRIDES.get(script)
-    if override:
-        out.append(override)
-    out.extend(SCRIPT_FONT_CANDIDATES.get(script, []))
-    return out
+    from .fonts import script_candidates
+    return script_candidates(script, context)
 
 
 def _fallback_candidates() -> List[str]:
-    from .fonts import SCRIPT_FONT_CANDIDATES
+    from .fonts import SCRIPT_FONT_CANDIDATES, get_default_font
     return list(dict.fromkeys(
-        [*SCRIPT_FONT_CANDIDATES.get("Latin", []), _BUNDLED_FAMILY]
+        [get_default_font(), *SCRIPT_FONT_CANDIDATES.get("Latin", []),
+         _BUNDLED_FAMILY]
     ))
 
 
+def _scan_pool() -> List[str]:
+    """Every family Matplotlib knows, minus hidden and vertical faces."""
+    return [f for f in list_native_fonts() if not f.startswith((".", "@"))]
+
+
 @lru_cache(maxsize=2048)
-def _families_cached(text: str, preferred: Optional[str]) -> tuple:
+def _families_cached(text: str, preferred: Optional[str], hinting=None) -> tuple:
+    # ``hinting`` only keys the cache: which fonts can draw depends on it.
     chosen: List[str] = []
 
     def add(family: str) -> None:
@@ -239,7 +314,13 @@ def _families_cached(text: str, preferred: Optional[str]) -> tuple:
             chosen.append(family)
 
     if preferred and native_family_exists(preferred):
-        add(preferred)
+        # Check the glyphs Matplotlib would take from it, including the
+        # "lp" it measures line height with; a font it takes none from
+        # cannot break drawing and is kept as the user asked.
+        own = [ch for ch in text + "lp" if _needs_glyph(ch)
+               and _family_covers(preferred, [ch])]
+        if not own or _family_draws(preferred, own):
+            add(preferred)
 
     for run in segment_runs(text):
         if run.script in (COMMON, INHERITED):
@@ -249,8 +330,8 @@ def _families_cached(text: str, preferred: Optional[str]) -> tuple:
                    and detect_char_script(ch) not in (COMMON, INHERITED)]
         if not letters or any(_family_covers(f, letters) for f in chosen):
             continue
-        for family in _candidates_for_script(run.script):
-            if _family_covers(family, letters):
+        for family in _candidates_for_script(run.script, text):
+            if _family_draws(family, letters):
                 add(_installed_families()[family.strip().lower()])
                 break
 
@@ -262,7 +343,7 @@ def _families_cached(text: str, preferred: Optional[str]) -> tuple:
         cmap = _charmap(path) if path else frozenset()
         missing = {ch for ch in missing if ord(ch) not in cmap}
     if missing:
-        pool = _fallback_candidates() + list_native_fonts()
+        pool = _fallback_candidates() + _scan_pool()
         for family in dict.fromkeys(pool):
             if family in chosen:
                 continue
@@ -271,7 +352,7 @@ def _families_cached(text: str, preferred: Optional[str]) -> tuple:
                 continue
             cmap = _charmap(path)
             covered = {ch for ch in missing if ord(ch) in cmap}
-            if covered:
+            if covered and _family_draws(family, sorted(covered)):
                 add(_installed_families()[family.strip().lower()])
                 missing -= covered
             if not missing:
@@ -282,7 +363,7 @@ def _families_cached(text: str, preferred: Optional[str]) -> tuple:
     # when the label has no Latin (Ubuntu's Noto Sans Thai has none).
     if not any(_family_covers(f, "lp") for f in chosen):
         for family in _fallback_candidates():
-            if _family_covers(family, "lp"):
+            if _family_draws(family, "lp"):
                 add(_installed_families()[family.strip().lower()])
                 break
 
@@ -300,7 +381,7 @@ def native_font_families(text: str, preferred: Optional[str] = None) -> List[str
     cover other runs and any characters the earlier families lack.
     ``preferred`` is tried first when installed.
     """
-    return list(_families_cached(str(text), preferred))
+    return list(_families_cached(str(text), preferred, _hinting_flag()))
 
 
 def missing_native_glyphs(text: str, families: Optional[Sequence[str]] = None) -> List[str]:
@@ -401,7 +482,12 @@ def configure_matplotlib(texts: Optional[Iterable[str]] = None,
     families: List[str] = []
     for script in scripts or []:
         for family in _candidates_for_script(script):
-            if native_family_exists(family):
+            path = _family_path(family)
+            if path is None:
+                continue
+            own = [chr(cp) for cp in sorted(_charmap(path))
+                   if detect_char_script(chr(cp)) == script][:8]
+            if own and _family_draws(family, own):
                 families.append(_installed_families()[family.strip().lower()])
                 break
     for s in texts or []:

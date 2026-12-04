@@ -24,8 +24,10 @@ if ur.native_shaping_available():
                                      "missing": ur.missing_native_glyphs(text, fams)}
 
 ur.init_renderer()
-qt = ur.self_test(verbose=True)
+qt = ur.self_test(mode="qt", verbose=True)
 report["qt_self_test"] = qt if isinstance(qt, (dict, list)) else str(qt)
+if ur.native_shaping_available():
+    report["native_self_test"] = ur.self_test(mode="native", verbose=True)
 
 def chart(mode):
     ur.set_render_mode(mode)
