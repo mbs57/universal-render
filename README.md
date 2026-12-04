@@ -13,7 +13,7 @@
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-blue">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="Scripts" src="https://img.shields.io/badge/scripts%20verified-22-orange">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-47%20passing-brightgreen">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-82%20passing-brightgreen">
 </p>
 
 <p align="center">
