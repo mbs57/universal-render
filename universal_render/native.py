@@ -361,6 +361,22 @@ def apply_native_fonts(target=None, preferred: Optional[str] = None,
             RuntimeWarning,
             stacklevel=2,
         )
+    # Category and formatter tick labels are empty until the first draw,
+    # so lay the figures out once before reading the strings.
+    targets = (list(target) if isinstance(target, (list, tuple))
+               else [target] if target is not None else [])
+    if target is None:
+        import matplotlib.pyplot as plt
+        targets = [plt.figure(n) for n in plt.get_fignums()]
+    for fig in {id(f): f for f in (getattr(t, "figure", t) for t in targets)}.values():
+        try:
+            with warnings.catch_warnings():
+                # this pass runs before the fonts are fixed
+                warnings.simplefilter("ignore")
+                fig.draw_without_rendering()
+        except Exception:
+            pass
+
     changed: Dict[str, List[str]] = {}
     for art in _iter_text_artists(target):
         s = art.get_text()

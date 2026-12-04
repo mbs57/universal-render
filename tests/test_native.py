@@ -86,6 +86,17 @@ def test_apply_native_fonts_fixes_plain_matplotlib_calls():
     assert _draw_warnings(fig) == []
 
 
+def test_apply_native_fonts_covers_categorical_tick_labels():
+    """Category labels are empty until the first draw; they must be fixed too."""
+    fig, ax = plt.subplots()
+    ax.bar([LABELS[0], LABELS[1], LABELS[2]], [1, 2, 3])
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")  # apply itself must not warn
+        changed = ur.apply_native_fonts(fig)
+    assert LABELS[0] in changed and LABELS[2] in changed
+    assert _draw_warnings(fig) == []
+
+
 def test_default_matplotlib_fails_without_selection():
     """Control: the same label with Matplotlib's default family warns."""
     fig, ax = plt.subplots()
