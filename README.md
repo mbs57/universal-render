@@ -1,5 +1,5 @@
 ﻿<p align="center">
-  <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/universal_render.jpg" alt="universal-render" width="720">
+  <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/banner.png" alt="universal-render: language names in 33 scripts, drawn as Matplotlib text with fonts chosen by universal-render" width="900">
 </p>
 
 <h1 align="center">universal-render</h1>
@@ -37,10 +37,10 @@ Complex-script labels in a figure need two things: the text must be **shaped** (
 
 ## Before / after
 
-Left: Matplotlib with its default font. Right: the same strings through `universal_render`. 22 scripts, same machine, no font configuration.
+Both columns are ordinary Matplotlib 3.11 text. Left: the default font. Right: the font list universal-render picks for each string. 22 scripts, Windows 11, no font configuration. Every image in this README is rebuilt by [`examples/make_readme_assets.py`](examples/make_readme_assets.py).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/comparison_before_after.png" alt="Matplotlib default font vs universal_render across 22 scripts" width="900">
+  <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/comparison_before_after.png" alt="Matplotlib 3.11 default font vs universal-render across 22 scripts" width="900">
 </p>
 
 ## Quick example
