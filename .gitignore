@@ -36,3 +36,6 @@ paper-and-results/
 
 # Zipped notebook outputs
 notebooks/*.zip
+
+# CI platform reports
+ci-output/
