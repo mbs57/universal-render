@@ -33,7 +33,7 @@ Or label a figure with plain Matplotlib calls and fix the fonts once:
     ur.apply_native_fonts(fig)
 """
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 # ---------------------------------------------------------------------
 # Backend / environment
@@ -63,6 +63,8 @@ from .scripts import (
     detect_script,
     detect_scripts,
     describe_text,
+    han_font_script,
+    is_default_ignorable,
     is_mixed_script,
     is_rtl_text,
     script_direction,
@@ -94,6 +96,7 @@ from .fonts import (
     register_fonts,
     resolve_font,
     resolve_fonts_for_runs,
+    script_candidates,
     set_default_font,
     set_script_font,
     validate_font,
@@ -184,6 +187,7 @@ from .native import (
 # ---------------------------------------------------------------------
 
 from .diagnostics import (
+    EXTRA_SCRIPT_TEST_SAMPLES,
     SCRIPT_TEST_SAMPLES,
     benchmark_render,
     save_comparison_figure,
@@ -221,6 +225,8 @@ __all__ = [
     "detect_script",
     "detect_scripts",
     "describe_text",
+    "han_font_script",
+    "is_default_ignorable",
     "is_mixed_script",
     "is_rtl_text",
     "script_direction",
@@ -244,6 +250,7 @@ __all__ = [
     "register_fonts",
     "resolve_font",
     "resolve_fonts_for_runs",
+    "script_candidates",
     "set_default_font",
     "set_script_font",
     "validate_font",
@@ -299,6 +306,7 @@ __all__ = [
     "register_native_font",
     "set_render_mode",
     # diagnostics
+    "EXTRA_SCRIPT_TEST_SAMPLES",
     "SCRIPT_TEST_SAMPLES",
     "benchmark_render",
     "save_comparison_figure",

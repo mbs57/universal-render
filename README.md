@@ -13,7 +13,7 @@
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-blue">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="Scripts" src="https://img.shields.io/badge/scripts%20verified-22-orange">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-47%20passing-brightgreen">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-82%20passing-brightgreen">
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ Complex-script labels in a figure need two things: the text must be **shaped** (
 
 ## Before / after
 
-Both columns are ordinary Matplotlib 3.11 text. Left: the default font. Right: the font list universal-render picks for each string. 22 scripts, Windows 11, no font configuration. Every image in this README is rebuilt by [`examples/make_readme_assets.py`](examples/make_readme_assets.py).
+Both columns are ordinary Matplotlib 3.11 text. Left: the default font. Right: the font list universal-render picks for each string. 22 scripts, Windows 11, no font configuration. Every image in this README is rebuilt by [`examples/make_readme_assets.py`](https://github.com/mbs57/universal-render/blob/master/examples/make_readme_assets.py).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/comparison_before_after.png" alt="Matplotlib 3.11 default font vs universal-render across 22 scripts" width="900">
@@ -101,6 +101,7 @@ ur.multilingual_heatmap(
 
 ur.native_font_families("भारत 中国")   # ['Nirmala UI', 'Microsoft YaHei'] on Windows
 ur.self_test()                          # per-script render check for this machine
+ur.self_test(mode="qt")                 # the same check for the Qt path
 ```
 
 <p align="center">
@@ -114,7 +115,10 @@ ur.self_test()                          # per-script render check for this machi
 - Per-run font selection validated against each font's character map, with a coverage fallback for punctuation and symbols the script font lacks
 - Native Matplotlib text on 3.11+, Qt/HarfBuzz shaping on older versions, chosen automatically (`set_render_mode` to override)
 - Mixed scripts in one label, for example Hindi with Chinese, or Arabic with Latin and both digit systems
-- Native numerals for 16 scripts (`to_native_numerals(2026, "Bengali")` gives `২০২৬`)
+- Han characters take Japanese fonts when the label also has kana, and Korean fonts when it has Hangul, so kanji and hanja get their regional glyph forms
+- Fonts that cover a script but fail to load in Matplotlib are skipped instead of breaking the figure
+- Native numerals for 33 scripts (`to_native_numerals(2026, "Bengali")` gives `২০২৬`)
+- Labels follow the active Matplotlib style (for example `plt.style.use("dark_background")`) unless you pass `color=`
 - Drop-in replacements for titles, axis labels, tick labels, legends, annotations and heatmap cell text, with Matplotlib's sizes and styling options (`fontsize`, `weight`, `italic`, `alpha`, `rotation`, `loc`)
 - Qt path: a layout manager that keeps labels placed at any `savefig(dpi=..., bbox_inches="tight")`
 - Works headless on Colab, Kaggle and CI
@@ -126,11 +130,11 @@ ur.self_test()                          # per-script render check for this machi
 |---|---|
 | Native Matplotlib text (3.11+) | `native_font_families`, `apply_native_fonts`, `configure_matplotlib`, `missing_native_glyphs`, `native_shaping_available`, `set_render_mode`, `register_native_font` |
 | High-level (one call) | `localize_axes`, `multilingual_heatmap`, `multilingual_bar_labels`, `language_to_script`, `set_language_font`, `font_for_language`, `localized_numerals`, `supported_languages` |
-| Script detection | `detect_script`, `segment_runs`, `is_rtl_text`, `is_mixed_script`, `describe_text`, `to_native_numerals`, `script_direction` |
-| Fonts (Qt) | `auto_font_fallback`, `find_font_for_script`, `resolve_fonts_for_runs`, `set_script_font`, `register_font`, `validate_font`, `font_covers_text`, `coverage_report` |
+| Script detection | `detect_script`, `segment_runs`, `is_rtl_text`, `is_mixed_script`, `describe_text`, `to_native_numerals`, `script_direction`, `han_font_script`, `is_default_ignorable` |
+| Fonts | `script_candidates`, `set_script_font`, `set_default_font`; Qt: `auto_font_fallback`, `find_font_for_script`, `resolve_fonts_for_runs`, `register_font`, `validate_font`, `font_covers_text`, `coverage_report` |
 | Rendering (Qt) | `render_text`, `render_text_array`, `render_mixed_text`, `render_paragraph`, `measure_text`, `set_render_defaults`, render cache controls |
 | Matplotlib | `set_multilingual_title/xlabel/ylabel/suptitle`, `set_multilingual_xticks/yticks/numeric_ticks`, `set_multilingual_legend`, `multilingual_text`, `annotate_multilingual`, `add_multilingual_cell_text`, `multilingual_paragraph`, `apply_multilingual_layout` |
-| Diagnostics | `self_test`, `benchmark_render`, `save_comparison_figure` |
+| Diagnostics | `self_test(mode="auto" / "native" / "qt")`, `benchmark_render`, `save_comparison_figure`, `SCRIPT_TEST_SAMPLES`, `EXTRA_SCRIPT_TEST_SAMPLES` |
 | bangla-render compat | `import universal_render.compat as br`; every `set_bangla_*` name works unchanged |
 
 Sizes: `fontsize=` is in points, as in Matplotlib. The older `font_size=` argument is a Qt pixel size drawn at 0.4 points per pixel and keeps working unchanged. With neither, labels use Matplotlib's rcParams sizes.
@@ -145,7 +149,16 @@ Sizes: `fontsize=` is in points, as in Matplotlib. The older `font_size=` argume
 | East Asian | Han (Chinese), Hangul (Korean), Hiragana (Japanese) | LTR |
 | European | Latin, Greek, Cyrillic | LTR |
 
-Detection also covers Katakana, Tibetan, Georgian, Armenian and Ethiopic. `language_to_script()` maps about 60 language names.
+Detection also covers Katakana, Bopomofo, Tibetan, Georgian, Armenian and Ethiopic. `language_to_script()` maps 110 language names.
+
+Further scripts have detection, candidate fonts and a coverage sample in `EXTRA_SCRIPT_TEST_SAMPLES`. Whether they render depends on the fonts installed; check with `ur.self_test(scripts=list(ur.EXTRA_SCRIPT_TEST_SAMPLES))`.
+
+| Direction | Scripts |
+|---|---|
+| RTL | Syriac, Thaana (Dhivehi), N'Ko, Adlam, Samaritan, Mandaic, Hanifi Rohingya |
+| LTR | Cherokee, Canadian Syllabics, Mongolian, Tifinagh, Yi, Lisu, Vai, Bamum, Javanese, Balinese, Sundanese, Ol Chiki, Meetei Mayek, Chakma, Limbu, Lepcha, Tai Le, New Tai Lue, Tai Tham, Tai Viet, Syloti Nagri, Saurashtra, Kayah Li, Cham, Osage |
+
+On Windows 11 with no extra fonts, all 20 sampled scripts render on the Qt path and 19 on the native path. The exception is Mongolian: Windows' Mongolian Baiti fails to load under Matplotlib 3.11's default hinting, so it is skipped and the text shows boxes. Setting `matplotlib.rcParams["text.hinting"] = "force_autohint"` makes it usable, or install Noto Sans Mongolian.
 
 ## Evaluation
 
@@ -153,7 +166,7 @@ On Windows with Matplotlib 3.11.1, rendering 22 scripts with Matplotlib's defaul
 
 A portability check rendered three multilingual charts (a mixed-script line chart, a 4×4 Bengali heatmap and an Arabic and Latin bar chart) on Windows 11 and a clean Debian 13 install, comparing a hand-written per-system font list, automatic per-run selection and the Qt path. Automatic selection needed no font names from the caller. It surfaced one defect, a script font without parentheses on Debian, which the punctuation fallback now handles; a regression test reproduces it on any OS.
 
-Historical note: on Matplotlib 3.10 the same-font comparison in [`evaluation/`](evaluation/) showed Bengali and Arabic rendered unshaped with zero warnings, and the Windows wheels of mplcairo and Pillow shipping without Raqm. That still holds for those versions and wheels.
+Historical note: on Matplotlib 3.10 the same-font comparison in [`evaluation/`](https://github.com/mbs57/universal-render/tree/master/evaluation) showed Bengali and Arabic rendered unshaped with zero warnings, and the Windows wheels of mplcairo and Pillow shipping without Raqm. That still holds for those versions and wheels.
 
 ## Installation
 
@@ -161,7 +174,7 @@ Historical note: on Matplotlib 3.10 the same-font comparison in [`evaluation/`](
 pip install universal-render
 ```
 
-Or run the [demo notebook](notebooks/universal_render_demo.ipynb) on
+Or run the [demo notebook](https://github.com/mbs57/universal-render/blob/master/notebooks/universal_render_demo.ipynb) on
 [Colab](https://colab.research.google.com/github/mbs57/universal-render/blob/master/notebooks/universal_render_demo.ipynb) or
 [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/mbs57/universal-render/blob/master/notebooks/universal_render_demo.ipynb) (on Kaggle, enable *Internet* in the notebook settings).
 
@@ -180,7 +193,7 @@ pytest tests/
 - Native path: each label gets one ordered font list, and Matplotlib picks a font per character cluster, so a cluster that mixes scripts (a combining mark from one script on a letter from another) cannot be split across fonts.
 - Native path: tick labels created later by a locator (for example after interactive zooming) keep their old fonts; set them with `ax.tick_params(labelfontfamily=ur.native_font_families(sample))`.
 - Qt path: text is embedded as high-resolution images, so PDF and SVG contain images rather than selectable glyphs, and rotated tick labels are centre-anchored under their tick.
-- Vertical writing modes (for example traditional Mongolian) are not supported.
+- Vertical writing modes are not supported: traditional Mongolian is drawn horizontally.
 
 ## Citation
 
@@ -188,4 +201,4 @@ If you use universal-render in academic work, please cite the bangla-render pape
 
 ## License
 
-[MIT](LICENSE) © 2026 Mrinal Basak Shuvo
+[MIT](https://github.com/mbs57/universal-render/blob/master/LICENSE) © 2026 Mrinal Basak Shuvo

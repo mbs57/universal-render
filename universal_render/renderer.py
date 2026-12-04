@@ -117,21 +117,48 @@ def _ensure_runtime() -> None:
         )
 
 
-def _normalize_color(color: str) -> QColor:
-    qc = QColor(color)
-    if not qc.isValid():
-        qc = QColor("black")
-    return qc
+_TRANSPARENT_NAMES = ("", "none", "transparent", "rgba(0,0,0,0)")
 
 
-def _normalize_bg(bg: str) -> Optional[QColor]:
+def _color_spec(color) -> str:
+    """
+    Canonical, hashable form of a colour: any Matplotlib colour ("C1",
+    "tab:red", "0.5", an RGB(A) tuple, "#rrggbbaa") becomes "#rrggbbaa";
+    other strings are kept for Qt to parse.
+    """
+    if isinstance(color, str) and color.strip().lower() in _TRANSPARENT_NAMES:
+        return "none"
+    try:
+        from matplotlib.colors import to_hex
+        return to_hex(color, keep_alpha=True)
+    except (ValueError, TypeError):
+        return str(color)
+
+
+def _parse_qcolor(color) -> Optional[QColor]:
+    # Matplotlib first: Qt reads 8-digit hex as #AARRGGBB, Matplotlib as
+    # #RRGGBBAA, and Qt does not know "C0", "tab:blue" or grey levels.
+    try:
+        from matplotlib.colors import to_rgba
+        r, g, b, a = to_rgba(color)
+        return QColor.fromRgbF(r, g, b, a)
+    except (ValueError, TypeError):
+        qc = QColor(str(color))
+        return qc if qc.isValid() else None
+
+
+def _normalize_color(color) -> QColor:
+    qc = _parse_qcolor(color)
+    return qc if qc is not None else QColor("black")
+
+
+def _normalize_bg(bg) -> Optional[QColor]:
     if bg is None:
         return None
-    s = str(bg).strip().lower()
-    if s in ("", "none", "transparent", "rgba(0,0,0,0)"):
+    if isinstance(bg, str) and bg.strip().lower() in _TRANSPARENT_NAMES:
         return None
-    qc = QColor(bg)
-    if not qc.isValid():
+    qc = _parse_qcolor(bg)
+    if qc is None or qc.alpha() == 0:
         return None
     return qc
 
@@ -304,9 +331,9 @@ def set_render_defaults(
     Set package-level render defaults.
     """
     if color is not None:
-        _RENDER_DEFAULTS["color"] = str(color)
+        _RENDER_DEFAULTS["color"] = _color_spec(color)
     if bg is not None:
-        _RENDER_DEFAULTS["bg"] = str(bg)
+        _RENDER_DEFAULTS["bg"] = _color_spec(bg)
     if padding is not None:
         _RENDER_DEFAULTS["padding"] = int(padding)
     if scale is not None:
@@ -367,8 +394,8 @@ def _resolve_render_params(
         font_family=resolved_family,
         font_path=font_path,
         font_size=int(font_size),
-        color=str(color),
-        bg=str(bg),
+        color=_color_spec(color),
+        bg=_color_spec(bg),
         padding=int(padding),
         scale=float(scale),
         weight=weight,

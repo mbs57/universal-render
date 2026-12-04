@@ -86,6 +86,17 @@ def test_apply_native_fonts_fixes_plain_matplotlib_calls():
     assert _draw_warnings(fig) == []
 
 
+def test_apply_native_fonts_covers_categorical_tick_labels():
+    """Category labels are empty until the first draw; they must be fixed too."""
+    fig, ax = plt.subplots()
+    ax.bar([LABELS[0], LABELS[1], LABELS[2]], [1, 2, 3])
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")  # apply itself must not warn
+        changed = ur.apply_native_fonts(fig)
+    assert LABELS[0] in changed and LABELS[2] in changed
+    assert _draw_warnings(fig) == []
+
+
 def test_default_matplotlib_fails_without_selection():
     """Control: the same label with Matplotlib's default family warns."""
     fig, ax = plt.subplots()
@@ -123,3 +134,13 @@ def test_qt_mode_still_available():
     assert not native.use_native_path()
     with pytest.raises(ValueError):
         ur.set_render_mode("bogus")
+
+
+def test_every_list_covers_latin_metrics_string():
+    """Matplotlib sizes each line by measuring "lp" with the label's font
+    list; a list without Latin coverage warns (seen with Ubuntu's Noto
+    Sans Thai)."""
+    from universal_render.diagnostics import SCRIPT_TEST_SAMPLES
+    for text in list(SCRIPT_TEST_SAMPLES.values()) + LABELS:
+        fams = ur.native_font_families(text)
+        assert ur.missing_native_glyphs("lp", fams) == [], (text, fams)
