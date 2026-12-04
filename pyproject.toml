@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "universal-render"
-version = "0.2.0"
+version = "0.2.1"
 description = "Automatic script-aware fonts and complex-script text for Matplotlib and Seaborn: native shaping on Matplotlib 3.11+, Qt/HarfBuzz fallback for older versions."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -38,6 +38,7 @@ dependencies = [
 Homepage = "https://github.com/mbs57/universal-render"
 Repository = "https://github.com/mbs57/universal-render"
 Issues = "https://github.com/mbs57/universal-render/issues"
+Changelog = "https://github.com/mbs57/universal-render/blob/master/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["universal_render*"]

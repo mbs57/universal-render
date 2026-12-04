@@ -33,7 +33,7 @@ Or label a figure with plain Matplotlib calls and fix the fonts once:
     ur.apply_native_fonts(fig)
 """
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 # ---------------------------------------------------------------------
 # Backend / environment

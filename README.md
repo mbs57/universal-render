@@ -37,7 +37,7 @@ Complex-script labels in a figure need two things: the text must be **shaped** (
 
 ## Before / after
 
-Both columns are ordinary Matplotlib 3.11 text. Left: the default font. Right: the font list universal-render picks for each string. 22 scripts, Windows 11, no font configuration. Every image in this README is rebuilt by [`examples/make_readme_assets.py`](examples/make_readme_assets.py).
+Both columns are ordinary Matplotlib 3.11 text. Left: the default font. Right: the font list universal-render picks for each string. 22 scripts, Windows 11, no font configuration. Every image in this README is rebuilt by [`examples/make_readme_assets.py`](https://github.com/mbs57/universal-render/blob/master/examples/make_readme_assets.py).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/mbs57/universal-render/master/assets/comparison_before_after.png" alt="Matplotlib 3.11 default font vs universal-render across 22 scripts" width="900">
@@ -166,7 +166,7 @@ On Windows with Matplotlib 3.11.1, rendering 22 scripts with Matplotlib's defaul
 
 A portability check rendered three multilingual charts (a mixed-script line chart, a 4×4 Bengali heatmap and an Arabic and Latin bar chart) on Windows 11 and a clean Debian 13 install, comparing a hand-written per-system font list, automatic per-run selection and the Qt path. Automatic selection needed no font names from the caller. It surfaced one defect, a script font without parentheses on Debian, which the punctuation fallback now handles; a regression test reproduces it on any OS.
 
-Historical note: on Matplotlib 3.10 the same-font comparison in [`evaluation/`](evaluation/) showed Bengali and Arabic rendered unshaped with zero warnings, and the Windows wheels of mplcairo and Pillow shipping without Raqm. That still holds for those versions and wheels.
+Historical note: on Matplotlib 3.10 the same-font comparison in [`evaluation/`](https://github.com/mbs57/universal-render/tree/master/evaluation) showed Bengali and Arabic rendered unshaped with zero warnings, and the Windows wheels of mplcairo and Pillow shipping without Raqm. That still holds for those versions and wheels.
 
 ## Installation
 
@@ -174,7 +174,7 @@ Historical note: on Matplotlib 3.10 the same-font comparison in [`evaluation/`](
 pip install universal-render
 ```
 
-Or run the [demo notebook](notebooks/universal_render_demo.ipynb) on
+Or run the [demo notebook](https://github.com/mbs57/universal-render/blob/master/notebooks/universal_render_demo.ipynb) on
 [Colab](https://colab.research.google.com/github/mbs57/universal-render/blob/master/notebooks/universal_render_demo.ipynb) or
 [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/mbs57/universal-render/blob/master/notebooks/universal_render_demo.ipynb) (on Kaggle, enable *Internet* in the notebook settings).
 
@@ -201,4 +201,4 @@ If you use universal-render in academic work, please cite the bangla-render pape
 
 ## License
 
-[MIT](LICENSE) © 2026 Mrinal Basak Shuvo
+[MIT](https://github.com/mbs57/universal-render/blob/master/LICENSE) © 2026 Mrinal Basak Shuvo

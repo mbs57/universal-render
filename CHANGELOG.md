@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
+
+0.2.0 was not uploaded to PyPI. Installing 0.2.1 from PyPI brings the 0.2.0 changes listed below as well.
 
 Fixes from a full code review, each with a regression test (`tests/test_review_fixes.py`), and more scripts.
 
