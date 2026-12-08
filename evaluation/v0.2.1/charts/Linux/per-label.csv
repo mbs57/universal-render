@@ -1,0 +1,271 @@
+﻿chart,mode,role,intended_label,exact_pdf_substring,independent_reader_status
+line,default,title,বহুভাষিক প্লট — многоязычный,False,pending
+line,default,xlabel,أشهر السنة,True,pending
+line,default,ylabel,மாத விற்பனை,False,pending
+line,default,x0,এক,True,pending
+line,default,x1,दो,True,pending
+line,default,x2,மூன்று,False,pending
+line,default,x3,أربعة,True,pending
+line,default,x4,ห้า,True,pending
+line,default,x5,six,True,pending
+line,default,legend,বিশ্ববিদ্যালয় — University,False,pending
+line,manual,title,বহুভাষিক প্লট — многоязычный,False,pending
+line,manual,xlabel,أشهر السنة,True,pending
+line,manual,ylabel,மாத விற்பனை,False,pending
+line,manual,x0,এক,True,pending
+line,manual,x1,दो,True,pending
+line,manual,x2,மூன்று,True,pending
+line,manual,x3,أربعة,True,pending
+line,manual,x4,ห้า,True,pending
+line,manual,x5,six,True,pending
+line,manual,legend,বিশ্ববিদ্যালয় — University,False,pending
+line,runs,title,বহুভাষিক প্লট — многоязычный,False,pending
+line,runs,xlabel,أشهر السنة,True,pending
+line,runs,ylabel,மாத விற்பனை,False,pending
+line,runs,x0,এক,True,pending
+line,runs,x1,दो,True,pending
+line,runs,x2,மூன்று,True,pending
+line,runs,x3,أربعة,True,pending
+line,runs,x4,ห้า,True,pending
+line,runs,x5,six,True,pending
+line,runs,legend,বিশ্ববিদ্যালয় — University,False,pending
+line,auto,title,বহুভাষিক প্লট — многоязычный,False,pending
+line,auto,xlabel,أشهر السنة,True,pending
+line,auto,ylabel,மாத விற்பனை,False,pending
+line,auto,x0,এক,True,pending
+line,auto,x1,दो,True,pending
+line,auto,x2,மூன்று,True,pending
+line,auto,x3,أربعة,True,pending
+line,auto,x4,ห้า,True,pending
+line,auto,x5,six,True,pending
+line,auto,legend,বিশ্ববিদ্যালয় — University,False,pending
+line,apply,title,বহুভাষিক প্লট — многоязычный,False,pending
+line,apply,xlabel,أشهر السنة,True,pending
+line,apply,ylabel,மாத விற்பனை,False,pending
+line,apply,x0,এক,True,pending
+line,apply,x1,दो,True,pending
+line,apply,x2,மூன்று,True,pending
+line,apply,x3,أربعة,True,pending
+line,apply,x4,ห้า,True,pending
+line,apply,x5,six,True,pending
+line,apply,legend,বিশ্ববিদ্যালয় — University,False,pending
+line,qt,title,বহুভাষিক প্লট — многоязычный,False,pending
+line,qt,xlabel,أشهر السنة,False,pending
+line,qt,ylabel,மாத விற்பனை,False,pending
+line,qt,x0,এক,False,pending
+line,qt,x1,दो,False,pending
+line,qt,x2,மூன்று,False,pending
+line,qt,x3,أربعة,False,pending
+line,qt,x4,ห้า,False,pending
+line,qt,x5,six,False,pending
+line,qt,legend,বিশ্ববিদ্যালয় — University,False,pending
+heatmap,default,title,বাংলা যুক্তাক্ষর — Matrix,False,pending
+heatmap,default,xlabel,নমুনা,False,pending
+heatmap,default,ylabel,শ্রেণি,False,pending
+heatmap,default,x0,ক,True,pending
+heatmap,default,x1,খ,True,pending
+heatmap,default,x2,গ,True,pending
+heatmap,default,x3,ঘ,True,pending
+heatmap,default,y0,১,True,pending
+heatmap,default,y1,২,True,pending
+heatmap,default,y2,৩,True,pending
+heatmap,default,y3,৪,True,pending
+heatmap,default,cell0,বিশ্ববিদ্যালয়,False,pending
+heatmap,default,cell1,শিক্ষার্থী,False,pending
+heatmap,default,cell2,শ্রদ্ধা,False,pending
+heatmap,default,cell3,স্বাস্থ্য,False,pending
+heatmap,default,cell4,প্রশ্ন,False,pending
+heatmap,default,cell5,ক্ষেত্র,False,pending
+heatmap,default,cell6,গ্রন্থ,False,pending
+heatmap,default,cell7,দৃষ্টি,False,pending
+heatmap,default,cell8,শ্রেণি,False,pending
+heatmap,default,cell9,যুক্তি,False,pending
+heatmap,default,cell10,শক্তি,False,pending
+heatmap,default,cell11,সম্পর্ক,False,pending
+heatmap,default,cell12,বন্ধু,False,pending
+heatmap,default,cell13,ব্যক্তি,False,pending
+heatmap,default,cell14,কর্ম,False,pending
+heatmap,default,cell15,অঙ্ক,False,pending
+heatmap,manual,title,বাংলা যুক্তাক্ষর — Matrix,False,pending
+heatmap,manual,xlabel,নমুনা,False,pending
+heatmap,manual,ylabel,শ্রেণি,True,pending
+heatmap,manual,x0,ক,True,pending
+heatmap,manual,x1,খ,True,pending
+heatmap,manual,x2,গ,True,pending
+heatmap,manual,x3,ঘ,True,pending
+heatmap,manual,y0,১,True,pending
+heatmap,manual,y1,২,True,pending
+heatmap,manual,y2,৩,True,pending
+heatmap,manual,y3,৪,True,pending
+heatmap,manual,cell0,বিশ্ববিদ্যালয়,False,pending
+heatmap,manual,cell1,শিক্ষার্থী,False,pending
+heatmap,manual,cell2,শ্রদ্ধা,True,pending
+heatmap,manual,cell3,স্বাস্থ্য,True,pending
+heatmap,manual,cell4,প্রশ্ন,True,pending
+heatmap,manual,cell5,ক্ষেত্র,True,pending
+heatmap,manual,cell6,গ্রন্থ,True,pending
+heatmap,manual,cell7,দৃষ্টি,True,pending
+heatmap,manual,cell8,শ্রেণি,True,pending
+heatmap,manual,cell9,যুক্তি,True,pending
+heatmap,manual,cell10,শক্তি,True,pending
+heatmap,manual,cell11,সম্পর্ক,True,pending
+heatmap,manual,cell12,বন্ধু,True,pending
+heatmap,manual,cell13,ব্যক্তি,True,pending
+heatmap,manual,cell14,কর্ম,True,pending
+heatmap,manual,cell15,অঙ্ক,True,pending
+heatmap,runs,title,বাংলা যুক্তাক্ষর — Matrix,False,pending
+heatmap,runs,xlabel,নমুনা,False,pending
+heatmap,runs,ylabel,শ্রেণি,True,pending
+heatmap,runs,x0,ক,True,pending
+heatmap,runs,x1,খ,True,pending
+heatmap,runs,x2,গ,True,pending
+heatmap,runs,x3,ঘ,True,pending
+heatmap,runs,y0,১,True,pending
+heatmap,runs,y1,২,True,pending
+heatmap,runs,y2,৩,True,pending
+heatmap,runs,y3,৪,True,pending
+heatmap,runs,cell0,বিশ্ববিদ্যালয়,False,pending
+heatmap,runs,cell1,শিক্ষার্থী,False,pending
+heatmap,runs,cell2,শ্রদ্ধা,True,pending
+heatmap,runs,cell3,স্বাস্থ্য,True,pending
+heatmap,runs,cell4,প্রশ্ন,True,pending
+heatmap,runs,cell5,ক্ষেত্র,True,pending
+heatmap,runs,cell6,গ্রন্থ,True,pending
+heatmap,runs,cell7,দৃষ্টি,True,pending
+heatmap,runs,cell8,শ্রেণি,True,pending
+heatmap,runs,cell9,যুক্তি,True,pending
+heatmap,runs,cell10,শক্তি,True,pending
+heatmap,runs,cell11,সম্পর্ক,True,pending
+heatmap,runs,cell12,বন্ধু,True,pending
+heatmap,runs,cell13,ব্যক্তি,True,pending
+heatmap,runs,cell14,কর্ম,True,pending
+heatmap,runs,cell15,অঙ্ক,True,pending
+heatmap,auto,title,বাংলা যুক্তাক্ষর — Matrix,False,pending
+heatmap,auto,xlabel,নমুনা,False,pending
+heatmap,auto,ylabel,শ্রেণি,True,pending
+heatmap,auto,x0,ক,True,pending
+heatmap,auto,x1,খ,True,pending
+heatmap,auto,x2,গ,True,pending
+heatmap,auto,x3,ঘ,True,pending
+heatmap,auto,y0,১,True,pending
+heatmap,auto,y1,২,True,pending
+heatmap,auto,y2,৩,True,pending
+heatmap,auto,y3,৪,True,pending
+heatmap,auto,cell0,বিশ্ববিদ্যালয়,False,pending
+heatmap,auto,cell1,শিক্ষার্থী,False,pending
+heatmap,auto,cell2,শ্রদ্ধা,True,pending
+heatmap,auto,cell3,স্বাস্থ্য,True,pending
+heatmap,auto,cell4,প্রশ্ন,True,pending
+heatmap,auto,cell5,ক্ষেত্র,True,pending
+heatmap,auto,cell6,গ্রন্থ,True,pending
+heatmap,auto,cell7,দৃষ্টি,True,pending
+heatmap,auto,cell8,শ্রেণি,True,pending
+heatmap,auto,cell9,যুক্তি,True,pending
+heatmap,auto,cell10,শক্তি,True,pending
+heatmap,auto,cell11,সম্পর্ক,True,pending
+heatmap,auto,cell12,বন্ধু,True,pending
+heatmap,auto,cell13,ব্যক্তি,True,pending
+heatmap,auto,cell14,কর্ম,True,pending
+heatmap,auto,cell15,অঙ্ক,True,pending
+heatmap,apply,title,বাংলা যুক্তাক্ষর — Matrix,False,pending
+heatmap,apply,xlabel,নমুনা,False,pending
+heatmap,apply,ylabel,শ্রেণি,True,pending
+heatmap,apply,x0,ক,True,pending
+heatmap,apply,x1,খ,True,pending
+heatmap,apply,x2,গ,True,pending
+heatmap,apply,x3,ঘ,True,pending
+heatmap,apply,y0,১,True,pending
+heatmap,apply,y1,২,True,pending
+heatmap,apply,y2,৩,True,pending
+heatmap,apply,y3,৪,True,pending
+heatmap,apply,cell0,বিশ্ববিদ্যালয়,False,pending
+heatmap,apply,cell1,শিক্ষার্থী,False,pending
+heatmap,apply,cell2,শ্রদ্ধা,True,pending
+heatmap,apply,cell3,স্বাস্থ্য,True,pending
+heatmap,apply,cell4,প্রশ্ন,True,pending
+heatmap,apply,cell5,ক্ষেত্র,True,pending
+heatmap,apply,cell6,গ্রন্থ,True,pending
+heatmap,apply,cell7,দৃষ্টি,True,pending
+heatmap,apply,cell8,শ্রেণি,True,pending
+heatmap,apply,cell9,যুক্তি,True,pending
+heatmap,apply,cell10,শক্তি,True,pending
+heatmap,apply,cell11,সম্পর্ক,True,pending
+heatmap,apply,cell12,বন্ধু,True,pending
+heatmap,apply,cell13,ব্যক্তি,True,pending
+heatmap,apply,cell14,কর্ম,True,pending
+heatmap,apply,cell15,অঙ্ক,True,pending
+heatmap,qt,title,বাংলা যুক্তাক্ষর — Matrix,False,pending
+heatmap,qt,xlabel,নমুনা,False,pending
+heatmap,qt,ylabel,শ্রেণি,False,pending
+heatmap,qt,x0,ক,False,pending
+heatmap,qt,x1,খ,False,pending
+heatmap,qt,x2,গ,False,pending
+heatmap,qt,x3,ঘ,False,pending
+heatmap,qt,y0,১,False,pending
+heatmap,qt,y1,২,False,pending
+heatmap,qt,y2,৩,False,pending
+heatmap,qt,y3,৪,False,pending
+heatmap,qt,cell0,বিশ্ববিদ্যালয়,False,pending
+heatmap,qt,cell1,শিক্ষার্থী,False,pending
+heatmap,qt,cell2,শ্রদ্ধা,False,pending
+heatmap,qt,cell3,স্বাস্থ্য,False,pending
+heatmap,qt,cell4,প্রশ্ন,False,pending
+heatmap,qt,cell5,ক্ষেত্র,False,pending
+heatmap,qt,cell6,গ্রন্থ,False,pending
+heatmap,qt,cell7,দৃষ্টি,False,pending
+heatmap,qt,cell8,শ্রেণি,False,pending
+heatmap,qt,cell9,যুক্তি,False,pending
+heatmap,qt,cell10,শক্তি,False,pending
+heatmap,qt,cell11,সম্পর্ক,False,pending
+heatmap,qt,cell12,বন্ধু,False,pending
+heatmap,qt,cell13,ব্যক্তি,False,pending
+heatmap,qt,cell14,কর্ম,False,pending
+heatmap,qt,cell15,অঙ্ক,False,pending
+bidi,default,title,القاهرة Cairo ٢٠٢٦ — Q4,False,pending
+bidi,default,xlabel,الفترة (2026),False,pending
+bidi,default,ylabel,القيمة USD,False,pending
+bidi,default,x0,يناير A1,False,pending
+bidi,default,x1,فبراير B2,False,pending
+bidi,default,x2,مارس C3,False,pending
+bidi,default,x3,أبريل D4,False,pending
+bidi,default,legend,إجمالي Total ٢٠٢٦,False,pending
+bidi,manual,title,القاهرة Cairo ٢٠٢٦ — Q4,False,pending
+bidi,manual,xlabel,الفترة (2026),False,pending
+bidi,manual,ylabel,القيمة USD,False,pending
+bidi,manual,x0,يناير A1,False,pending
+bidi,manual,x1,فبراير B2,False,pending
+bidi,manual,x2,مارس C3,False,pending
+bidi,manual,x3,أبريل D4,False,pending
+bidi,manual,legend,إجمالي Total ٢٠٢٦,False,pending
+bidi,runs,title,القاهرة Cairo ٢٠٢٦ — Q4,False,pending
+bidi,runs,xlabel,الفترة (2026),False,pending
+bidi,runs,ylabel,القيمة USD,False,pending
+bidi,runs,x0,يناير A1,False,pending
+bidi,runs,x1,فبراير B2,False,pending
+bidi,runs,x2,مارس C3,False,pending
+bidi,runs,x3,أبريل D4,False,pending
+bidi,runs,legend,إجمالي Total ٢٠٢٦,False,pending
+bidi,auto,title,القاهرة Cairo ٢٠٢٦ — Q4,False,pending
+bidi,auto,xlabel,الفترة (2026),False,pending
+bidi,auto,ylabel,القيمة USD,False,pending
+bidi,auto,x0,يناير A1,False,pending
+bidi,auto,x1,فبراير B2,False,pending
+bidi,auto,x2,مارس C3,False,pending
+bidi,auto,x3,أبريل D4,False,pending
+bidi,auto,legend,إجمالي Total ٢٠٢٦,False,pending
+bidi,apply,title,القاهرة Cairo ٢٠٢٦ — Q4,False,pending
+bidi,apply,xlabel,الفترة (2026),False,pending
+bidi,apply,ylabel,القيمة USD,False,pending
+bidi,apply,x0,يناير A1,False,pending
+bidi,apply,x1,فبراير B2,False,pending
+bidi,apply,x2,مارس C3,False,pending
+bidi,apply,x3,أبريل D4,False,pending
+bidi,apply,legend,إجمالي Total ٢٠٢٦,False,pending
+bidi,qt,title,القاهرة Cairo ٢٠٢٦ — Q4,False,pending
+bidi,qt,xlabel,الفترة (2026),False,pending
+bidi,qt,ylabel,القيمة USD,False,pending
+bidi,qt,x0,يناير A1,False,pending
+bidi,qt,x1,فبراير B2,False,pending
+bidi,qt,x2,مارس C3,False,pending
+bidi,qt,x3,أبريل D4,False,pending
+bidi,qt,legend,إجمالي Total ٢٠٢٦,False,pending

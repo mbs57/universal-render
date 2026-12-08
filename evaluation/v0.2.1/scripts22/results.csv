@@ -1,0 +1,23 @@
+﻿script,text,selected_families,font_file,default_missing_glyph_warning,selected_missing_glyph_warning,default_ink_iou,selected_ink_iou
+Bengali,বিশ্ববিদ্যালয়ের শিক্ষার্থী,Nirmala UI,Nirmala.ttc,True,False,0.23529892192094087,0.9081924817585666
+Devanagari,विश्वविद्यालय क्षेत्र,Nirmala UI,Nirmala.ttc,True,False,0.26078072453279977,0.8470288624787776
+Tamil,பல்கலைக்கழகம்,Nirmala UI,Nirmala.ttc,True,False,0.20848733744010953,0.7639234449760766
+Telugu,విశ్వవిద్యాలయం,Nirmala UI,Nirmala.ttc,True,False,0.17818164334823788,0.8323539195032709
+Kannada,ವಿಶ್ವವಿದ್ಯಾಲಯ,Nirmala UI,Nirmala.ttc,True,False,0.18329986456825292,0.7781500659965479
+Malayalam,സർവ്വകലാശാല,Nirmala UI,Nirmala.ttc,True,False,0.1539384054494867,0.8237674369076775
+Gujarati,યુનિવર્સિટી,Nirmala UI,Nirmala.ttc,True,False,0.17540491310983114,0.7391899823909216
+Gurmukhi,ਯੂਨੀਵਰਸਿਟੀ,Nirmala UI,Nirmala.ttc,True,False,0.23861201039624277,0.8571428571428571
+Odia,ବିଶ୍ୱବିଦ୍ୟାଳୟ,Nirmala UI,Nirmala.ttc,True,False,0.22198401000491313,0.8774798927613942
+Sinhala,විශ්වවිද්‍යාලය,Nirmala UI,Nirmala.ttc,True,False,0.1856039456541969,0.8595182263909614
+Arabic,جامعة القاهرة,Segoe UI,segoeui.ttf,False,False,0.41715466758525666,0.8231793095985283
+Hebrew,אוניברסיטה,Segoe UI,segoeui.ttf,False,False,0.6029338327091136,0.8849376958391022
+Thai,มหาวิทยาลัย,Leelawadee UI,LeelawUI.ttf,True,False,0.28857654197040467,0.8986584774527234
+Lao,ມະຫາວິທະຍາໄລ,Leelawadee UI,LeelawUI.ttf,False,False,0.34779094827586204,0.8416407581987765
+Khmer,សាកលវិទ្យាល័យ,Leelawadee UI,LeelawUI.ttf,True,False,0.16952953526099818,0.9003461033536222
+Myanmar,တက္ကသိုလ်,Myanmar Text,mmrtext.ttf,True,False,0.1794451837444979,0.9521028037383178
+Han,大学研究,Microsoft YaHei,msyh.ttc,True,False,0.2766984072761433,0.8585327183626406
+Hangul,대학교 연구,Malgun Gothic,malgun.ttf,True,False,0.20677527799327644,0.8400920333620937
+Hiragana,だいがく,Yu Gothic,YuGothR.ttc,True,False,0.13669568698088663,0.8687612748045701
+Greek,Πανεπιστήμιο,Segoe UI,segoeui.ttf,False,False,0.555846422338569,0.8256274768824307
+Cyrillic,Университет,Segoe UI,segoeui.ttf,False,False,0.35823897497020263,0.8177513600644771
+Latin,University,Segoe UI,segoeui.ttf,False,False,0.5124628590293826,0.8942878738797106

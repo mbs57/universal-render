@@ -1,0 +1,638 @@
+[
+  {
+    "chart": "line",
+    "mode": "default",
+    "fonts": {},
+    "warnings": [
+      "Glyph 2342 (\\N{DEVANAGARI LETTER DA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2447 (\\N{BENGALI LETTER E}) missing from font(s) DejaVu Sans.",
+      "Glyph 2453 (\\N{BENGALI LETTER KA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2463 (\\N{BENGALI LETTER TTA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2470 (\\N{BENGALI LETTER DA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2474 (\\N{BENGALI LETTER PA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2476 (\\N{BENGALI LETTER BA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2477 (\\N{BENGALI LETTER BHA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2479 (\\N{BENGALI LETTER YA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2482 (\\N{BENGALI LETTER LA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2486 (\\N{BENGALI LETTER SHA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2487 (\\N{BENGALI LETTER SSA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2489 (\\N{BENGALI LETTER HA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2980 (\\N{TAMIL LETTER TA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2985 (\\N{TAMIL LETTER NNNA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2986 (\\N{TAMIL LETTER PA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2990 (\\N{TAMIL LETTER MA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2993 (\\N{TAMIL LETTER RRA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2997 (\\N{TAMIL LETTER VA}) missing from font(s) DejaVu Sans.",
+      "Glyph 3627 (\\N{THAI CHARACTER HO HIP}) missing from font(s) DejaVu Sans.",
+      "Glyph 3634 (\\N{THAI CHARACTER SARA AA}) missing from font(s) DejaVu Sans."
+    ],
+    "labels": 10,
+    "exact_pdf_hits": 6,
+    "images": 0,
+    "pdf_text": "এক\nदोदो\nமூமூன்ன்றுறுأربعةห้\nห้า\nsix\nأشهر السنة\n3.0\n3.5\n4.0\n4.5\n5.0\n5.5\n6.0\n6.5\n7.0\nமாமாத விவிற்ற்பனைனை\nবহুহুভাভাষিষিক প্প্লট — многоязычный\nবিবিশ্শ্ববিবিদ্দ্যাযালয় — University\n"
+  },
+  {
+    "chart": "line",
+    "mode": "manual",
+    "fonts": {},
+    "warnings": [],
+    "labels": 10,
+    "exact_pdf_hits": 6,
+    "images": 0,
+    "pdf_text": "এক\nदोदो\nமூன்ன்றுأربعةห้ห้า\nsix\nأشهر السنة\n3.0\n3.5\n4.0\n4.5\n5.0\n5.5\n6.0\n6.5\n7.0\nமாமாத விற்ற்பனைனை\nবহুভাভাষিষিক প্লট — многоязычный\nবিবিশ্ববিবিদ্যাদ্যাদ্যালয় — University\n"
+  },
+  {
+    "chart": "line",
+    "mode": "runs",
+    "fonts": {
+      "বহুভাষিক প্লট — многоязычный": [
+        "Nirmala UI",
+        "Segoe UI"
+      ],
+      "أشهر السنة": [
+        "Segoe UI"
+      ],
+      "மாத விற்பனை": [
+        "Nirmala UI"
+      ],
+      "এক": [
+        "Nirmala UI"
+      ],
+      "दो": [
+        "Nirmala UI"
+      ],
+      "மூன்று": [
+        "Nirmala UI"
+      ],
+      "أربعة": [
+        "Segoe UI"
+      ],
+      "ห้า": [
+        "Leelawadee UI"
+      ],
+      "six": [
+        "Segoe UI"
+      ],
+      "বিশ্ববিদ্যালয় — University": [
+        "Nirmala UI",
+        "Segoe UI"
+      ]
+    },
+    "warnings": [],
+    "labels": 10,
+    "exact_pdf_hits": 6,
+    "images": 0,
+    "pdf_text": "এক\nदोदो\nமூன்ன்றுأربعةห้ห้า\nsix\nأشهر السنة\n3.0\n3.5\n4.0\n4.5\n5.0\n5.5\n6.0\n6.5\n7.0\nமாமாத விற்ற்பனைனை\nবহুভাভাষিষিক প্লট — многоязычный\nবিবিশ্ববিবিদ্যাদ্যাদ্যালয় — University\n"
+  },
+  {
+    "chart": "line",
+    "mode": "auto",
+    "fonts": {
+      "বহুভাষিক প্লট — многоязычный": [
+        "Nirmala UI",
+        "Segoe UI"
+      ],
+      "أشهر السنة": [
+        "Segoe UI"
+      ],
+      "மாத விற்பனை": [
+        "Nirmala UI"
+      ],
+      "এক": [
+        "Nirmala UI"
+      ],
+      "दो": [
+        "Nirmala UI"
+      ],
+      "மூன்று": [
+        "Nirmala UI"
+      ],
+      "أربعة": [
+        "Segoe UI"
+      ],
+      "ห้า": [
+        "Leelawadee UI"
+      ],
+      "six": [
+        "Segoe UI"
+      ],
+      "বিশ্ববিদ্যালয় — University": [
+        "Nirmala UI"
+      ]
+    },
+    "warnings": [],
+    "labels": 10,
+    "exact_pdf_hits": 6,
+    "images": 0,
+    "pdf_text": "এক\nदोदो\nமூன்ன்றுأربعةห้ห้า\nsix\nأشهر السنة\n3.0\n3.5\n4.0\n4.5\n5.0\n5.5\n6.0\n6.5\n7.0\nமாமாத விற்ற்பனைனை\nবহুভাভাষিষিক প্লট — многоязычный\nবিবিশ্ববিবিদ্যাদ্যাদ্যালয় — University\n"
+  },
+  {
+    "chart": "line",
+    "mode": "apply",
+    "fonts": {
+      "أشهر السنة": [
+        "Segoe UI"
+      ],
+      "এক": [
+        "Nirmala UI"
+      ],
+      "दो": [
+        "Nirmala UI"
+      ],
+      "மூன்று": [
+        "Nirmala UI"
+      ],
+      "أربعة": [
+        "Segoe UI"
+      ],
+      "ห้า": [
+        "Leelawadee UI"
+      ],
+      "மாத விற்பனை": [
+        "Nirmala UI"
+      ],
+      "বহুভাষিক প্লট — многоязычный": [
+        "Nirmala UI",
+        "Segoe UI"
+      ],
+      "বিশ্ববিদ্যালয় — University": [
+        "Nirmala UI"
+      ]
+    },
+    "warnings": [],
+    "labels": 10,
+    "exact_pdf_hits": 6,
+    "images": 0,
+    "pdf_text": "এক\nदोदो\nமூன்ன்றுأربعةห้ห้า\nsix\nأشهر السنة\n3.0\n3.5\n4.0\n4.5\n5.0\n5.5\n6.0\n6.5\n7.0\nமாமாத விற்ற்பனைனை\nবহুভাভাষিষিক প্লট — многоязычный\nবিবিশ্ববিবিদ্যাদ্যাদ্যালয় — University\n"
+  },
+  {
+    "chart": "line",
+    "mode": "qt",
+    "fonts": {},
+    "warnings": [],
+    "labels": 10,
+    "exact_pdf_hits": 0,
+    "images": 10,
+    "pdf_text": "3.0\n3.5\n4.0\n4.5\n5.0\n5.5\n6.0\n6.5\n7.0\n"
+  },
+  {
+    "chart": "heatmap",
+    "mode": "default",
+    "fonts": {},
+    "warnings": [
+      "Glyph 2437 (\\N{BENGALI LETTER A}) missing from font(s) DejaVu Sans.",
+      "Glyph 2453 (\\N{BENGALI LETTER KA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2454 (\\N{BENGALI LETTER KHA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2455 (\\N{BENGALI LETTER GA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2456 (\\N{BENGALI LETTER GHA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2457 (\\N{BENGALI LETTER NGA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2463 (\\N{BENGALI LETTER TTA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2467 (\\N{BENGALI LETTER NNA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2468 (\\N{BENGALI LETTER TA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2469 (\\N{BENGALI LETTER THA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2470 (\\N{BENGALI LETTER DA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2471 (\\N{BENGALI LETTER DHA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2472 (\\N{BENGALI LETTER NA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2474 (\\N{BENGALI LETTER PA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2476 (\\N{BENGALI LETTER BA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2478 (\\N{BENGALI LETTER MA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2479 (\\N{BENGALI LETTER YA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2480 (\\N{BENGALI LETTER RA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2482 (\\N{BENGALI LETTER LA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2486 (\\N{BENGALI LETTER SHA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2487 (\\N{BENGALI LETTER SSA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2488 (\\N{BENGALI LETTER SA}) missing from font(s) DejaVu Sans.",
+      "Glyph 2535 (\\N{BENGALI DIGIT ONE}) missing from font(s) DejaVu Sans.",
+      "Glyph 2536 (\\N{BENGALI DIGIT TWO}) missing from font(s) DejaVu Sans.",
+      "Glyph 2537 (\\N{BENGALI DIGIT THREE}) missing from font(s) DejaVu Sans.",
+      "Glyph 2538 (\\N{BENGALI DIGIT FOUR}) missing from font(s) DejaVu Sans."
+    ],
+    "labels": 27,
+    "exact_pdf_hits": 8,
+    "images": 1,
+    "pdf_text": "ক\nখ\nগ\nঘ\nনমুমুনানা\n১\n২\n৩\n৪\nশ্শ্রেরেণিণি\nবিবিশ্শ্ববিবিদ্দ্যাযালয়\nশিশিক্ক্ষাষার্র্থীথী\nশ্শ্রদ্দ্ধাধা\nস্স্বাবাস্স্থ্থ্য\nপ্প্রশ্শ্নক্ক্ষেষেত্ত্রগ্গ্রন্ন্থদৃদৃষ্ষ্টিটি\nশ্শ্রেরেণিণিযুযুক্ক্তিতি\nশক্ক্তিতিসম্ম্পর্র্ক\nবন্ন্ধুধুব্ব্যক্ক্তিতি\nকর্র্ম\nঅঙ্ঙ্ক\nবাংবাংবাংলালা যুযুক্ক্তাতাক্ক্ষর — Matrix\n"
+  },
+  {
+    "chart": "heatmap",
+    "mode": "manual",
+    "fonts": {},
+    "warnings": [],
+    "labels": 27,
+    "exact_pdf_hits": 23,
+    "images": 1,
+    "pdf_text": "ক\nখ\nগ\nঘ\nনমুমুনানা\n১\n২\n৩\n৪\nশ্রেশ্রেণিণি\nবিবিশ্ববিবিদ্যাদ্যাদ্যালয়\nশিশিক্ষাক্ষার্থীর্থী\nশ্রদ্ধাদ্ধা\nস্বাস্বাস্থ্যস্থ্য\nপ্রশ্ন\nক্ষেক্ষেত্র\nগ্রন্থ\nদৃদৃষ্টিষ্টি\nশ্রেশ্রেণিণি\nযুযুক্তিক্তি\nশক্তিক্তি\nসম্পর্কর্ক\nবন্ধুন্ধু\nব্যব্যক্তিক্তি\nকর্মর্ম\nঅঙ্ক\nবাংবাংবাংলালা যুযুক্তাক্তাক্ষর — Matrix\n"
+  },
+  {
+    "chart": "heatmap",
+    "mode": "runs",
+    "fonts": {
+      "বাংলা যুক্তাক্ষর — Matrix": [
+        "Nirmala UI",
+        "Segoe UI"
+      ],
+      "নমুনা": [
+        "Nirmala UI"
+      ],
+      "শ্রেণি": [
+        "Nirmala UI"
+      ],
+      "ক": [
+        "Nirmala UI"
+      ],
+      "খ": [
+        "Nirmala UI"
+      ],
+      "গ": [
+        "Nirmala UI"
+      ],
+      "ঘ": [
+        "Nirmala UI"
+      ],
+      "১": [
+        "Nirmala UI"
+      ],
+      "২": [
+        "Nirmala UI"
+      ],
+      "৩": [
+        "Nirmala UI"
+      ],
+      "৪": [
+        "Nirmala UI"
+      ],
+      "বিশ্ববিদ্যালয়": [
+        "Nirmala UI"
+      ],
+      "শিক্ষার্থী": [
+        "Nirmala UI"
+      ],
+      "শ্রদ্ধা": [
+        "Nirmala UI"
+      ],
+      "স্বাস্থ্য": [
+        "Nirmala UI"
+      ],
+      "প্রশ্ন": [
+        "Nirmala UI"
+      ],
+      "ক্ষেত্র": [
+        "Nirmala UI"
+      ],
+      "গ্রন্থ": [
+        "Nirmala UI"
+      ],
+      "দৃষ্টি": [
+        "Nirmala UI"
+      ],
+      "যুক্তি": [
+        "Nirmala UI"
+      ],
+      "শক্তি": [
+        "Nirmala UI"
+      ],
+      "সম্পর্ক": [
+        "Nirmala UI"
+      ],
+      "বন্ধু": [
+        "Nirmala UI"
+      ],
+      "ব্যক্তি": [
+        "Nirmala UI"
+      ],
+      "কর্ম": [
+        "Nirmala UI"
+      ],
+      "অঙ্ক": [
+        "Nirmala UI"
+      ]
+    },
+    "warnings": [],
+    "labels": 27,
+    "exact_pdf_hits": 23,
+    "images": 1,
+    "pdf_text": "ক\nখ\nগ\nঘ\nনমুমুনানা\n১\n২\n৩\n৪\nশ্রেশ্রেণিণি\nবিবিশ্ববিবিদ্যাদ্যাদ্যালয়\nশিশিক্ষাক্ষার্থীর্থী\nশ্রদ্ধাদ্ধা\nস্বাস্বাস্থ্যস্থ্য\nপ্রশ্ন\nক্ষেক্ষেত্র\nগ্রন্থ\nদৃদৃষ্টিষ্টি\nশ্রেশ্রেণিণি\nযুযুক্তিক্তি\nশক্তিক্তি\nসম্পর্কর্ক\nবন্ধুন্ধু\nব্যব্যক্তিক্তি\nকর্মর্ম\nঅঙ্ক\nবাংবাংবাংলালা যুযুক্তাক্তাক্ষর — Matrix\n"
+  },
+  {
+    "chart": "heatmap",
+    "mode": "auto",
+    "fonts": {
+      "বাংলা যুক্তাক্ষর — Matrix": [
+        "Nirmala UI"
+      ],
+      "নমুনা": [
+        "Nirmala UI"
+      ],
+      "শ্রেণি": [
+        "Nirmala UI"
+      ],
+      "ক": [
+        "Nirmala UI"
+      ],
+      "খ": [
+        "Nirmala UI"
+      ],
+      "গ": [
+        "Nirmala UI"
+      ],
+      "ঘ": [
+        "Nirmala UI"
+      ],
+      "১": [
+        "Nirmala UI"
+      ],
+      "২": [
+        "Nirmala UI"
+      ],
+      "৩": [
+        "Nirmala UI"
+      ],
+      "৪": [
+        "Nirmala UI"
+      ],
+      "বিশ্ববিদ্যালয়": [
+        "Nirmala UI"
+      ],
+      "শিক্ষার্থী": [
+        "Nirmala UI"
+      ],
+      "শ্রদ্ধা": [
+        "Nirmala UI"
+      ],
+      "স্বাস্থ্য": [
+        "Nirmala UI"
+      ],
+      "প্রশ্ন": [
+        "Nirmala UI"
+      ],
+      "ক্ষেত্র": [
+        "Nirmala UI"
+      ],
+      "গ্রন্থ": [
+        "Nirmala UI"
+      ],
+      "দৃষ্টি": [
+        "Nirmala UI"
+      ],
+      "যুক্তি": [
+        "Nirmala UI"
+      ],
+      "শক্তি": [
+        "Nirmala UI"
+      ],
+      "সম্পর্ক": [
+        "Nirmala UI"
+      ],
+      "বন্ধু": [
+        "Nirmala UI"
+      ],
+      "ব্যক্তি": [
+        "Nirmala UI"
+      ],
+      "কর্ম": [
+        "Nirmala UI"
+      ],
+      "অঙ্ক": [
+        "Nirmala UI"
+      ]
+    },
+    "warnings": [],
+    "labels": 27,
+    "exact_pdf_hits": 23,
+    "images": 1,
+    "pdf_text": "ক\nখ\nগ\nঘ\nনমুমুনানা\n১\n২\n৩\n৪\nশ্রেশ্রেণিণি\nবাংবাংবাংলালা যুযুক্তাক্তাক্ষর — Matrix\nবিবিশ্ববিবিদ্যাদ্যাদ্যালয়\nশিশিক্ষাক্ষার্থীর্থী\nশ্রদ্ধাদ্ধা\nস্বাস্বাস্থ্যস্থ্য\nপ্রশ্ন\nক্ষেক্ষেত্র\nগ্রন্থ\nদৃদৃষ্টিষ্টি\nশ্রেশ্রেণিণি\nযুযুক্তিক্তি\nশক্তিক্তি\nসম্পর্কর্ক\nবন্ধুন্ধু\nব্যব্যক্তিক্তি\nকর্মর্ম\nঅঙ্ক\n"
+  },
+  {
+    "chart": "heatmap",
+    "mode": "apply",
+    "fonts": {
+      "বিশ্ববিদ্যালয়": [
+        "Nirmala UI"
+      ],
+      "শিক্ষার্থী": [
+        "Nirmala UI"
+      ],
+      "শ্রদ্ধা": [
+        "Nirmala UI"
+      ],
+      "স্বাস্থ্য": [
+        "Nirmala UI"
+      ],
+      "প্রশ্ন": [
+        "Nirmala UI"
+      ],
+      "ক্ষেত্র": [
+        "Nirmala UI"
+      ],
+      "গ্রন্থ": [
+        "Nirmala UI"
+      ],
+      "দৃষ্টি": [
+        "Nirmala UI"
+      ],
+      "শ্রেণি": [
+        "Nirmala UI"
+      ],
+      "যুক্তি": [
+        "Nirmala UI"
+      ],
+      "শক্তি": [
+        "Nirmala UI"
+      ],
+      "সম্পর্ক": [
+        "Nirmala UI"
+      ],
+      "বন্ধু": [
+        "Nirmala UI"
+      ],
+      "ব্যক্তি": [
+        "Nirmala UI"
+      ],
+      "কর্ম": [
+        "Nirmala UI"
+      ],
+      "অঙ্ক": [
+        "Nirmala UI"
+      ],
+      "নমুনা": [
+        "Nirmala UI"
+      ],
+      "ক": [
+        "Nirmala UI"
+      ],
+      "খ": [
+        "Nirmala UI"
+      ],
+      "গ": [
+        "Nirmala UI"
+      ],
+      "ঘ": [
+        "Nirmala UI"
+      ],
+      "১": [
+        "Nirmala UI"
+      ],
+      "২": [
+        "Nirmala UI"
+      ],
+      "৩": [
+        "Nirmala UI"
+      ],
+      "৪": [
+        "Nirmala UI"
+      ],
+      "বাংলা যুক্তাক্ষর — Matrix": [
+        "Nirmala UI"
+      ]
+    },
+    "warnings": [],
+    "labels": 27,
+    "exact_pdf_hits": 23,
+    "images": 1,
+    "pdf_text": "ক\nখ\nগ\nঘ\nনমুমুনানা\n১\n২\n৩\n৪\nশ্রেশ্রেণিণি\nবিবিশ্ববিবিদ্যাদ্যাদ্যালয়\nশিশিক্ষাক্ষার্থীর্থী\nশ্রদ্ধাদ্ধা\nস্বাস্বাস্থ্যস্থ্য\nপ্রশ্ন\nক্ষেক্ষেত্র\nগ্রন্থ\nদৃদৃষ্টিষ্টি\nশ্রেশ্রেণিণি\nযুযুক্তিক্তি\nশক্তিক্তি\nসম্পর্কর্ক\nবন্ধুন্ধু\nব্যব্যক্তিক্তি\nকর্মর্ম\nঅঙ্ক\nবাংবাংবাংলালা যুযুক্তাক্তাক্ষর — Matrix\n"
+  },
+  {
+    "chart": "heatmap",
+    "mode": "qt",
+    "fonts": {},
+    "warnings": [],
+    "labels": 27,
+    "exact_pdf_hits": 0,
+    "images": 28,
+    "pdf_text": ""
+  },
+  {
+    "chart": "bidi",
+    "mode": "default",
+    "fonts": {},
+    "warnings": [],
+    "labels": 8,
+    "exact_pdf_hits": 0,
+    "images": 0,
+    "pdf_text": "A1 ينايرB2 فبرايرC3 مارسD4 أبريل\n)2026( الفترة\n0\n1\n2\n3\n4\n5\n6\n7\nUSD القيمة\nQ4 —  ٦٢٠٢Cairo القاهرة\n ٦٢٠٢Total إجمالي\n"
+  },
+  {
+    "chart": "bidi",
+    "mode": "manual",
+    "fonts": {},
+    "warnings": [],
+    "labels": 8,
+    "exact_pdf_hits": 0,
+    "images": 0,
+    "pdf_text": "A1 ينايرB2 فبرايرC3 مارسD4 أبريل\n)2026( الفترة\n0\n1\n2\n3\n4\n5\n6\n7\nUSD القيمة\nQ4 —  ٦٢٠٢Cairo القاهرة\n ٦٢٠٢Total إجمالي\n"
+  },
+  {
+    "chart": "bidi",
+    "mode": "runs",
+    "fonts": {
+      "القاهرة Cairo ٢٠٢٦ — Q4": [
+        "Segoe UI"
+      ],
+      "الفترة (2026)": [
+        "Segoe UI"
+      ],
+      "القيمة USD": [
+        "Segoe UI"
+      ],
+      "يناير A1": [
+        "Segoe UI"
+      ],
+      "فبراير B2": [
+        "Segoe UI"
+      ],
+      "مارس C3": [
+        "Segoe UI"
+      ],
+      "أبريل D4": [
+        "Segoe UI"
+      ],
+      "إجمالي Total ٢٠٢٦": [
+        "Segoe UI"
+      ]
+    },
+    "warnings": [],
+    "labels": 8,
+    "exact_pdf_hits": 0,
+    "images": 0,
+    "pdf_text": "A1 ينايرB2 فبرايرC3 مارسD4 أبريل\n)2026( الفترة\n0\n1\n2\n3\n4\n5\n6\n7\nUSD القيمة\nQ4 —  ٦٢٠٢Cairo القاهرة\n ٦٢٠٢Total إجمالي\n"
+  },
+  {
+    "chart": "bidi",
+    "mode": "auto",
+    "fonts": {
+      "القاهرة Cairo ٢٠٢٦ — Q4": [
+        "Segoe UI"
+      ],
+      "الفترة (2026)": [
+        "Segoe UI"
+      ],
+      "القيمة USD": [
+        "Segoe UI"
+      ],
+      "يناير A1": [
+        "Segoe UI"
+      ],
+      "فبراير B2": [
+        "Segoe UI"
+      ],
+      "مارس C3": [
+        "Segoe UI"
+      ],
+      "أبريل D4": [
+        "Segoe UI"
+      ],
+      "إجمالي Total ٢٠٢٦": [
+        "Segoe UI"
+      ]
+    },
+    "warnings": [],
+    "labels": 8,
+    "exact_pdf_hits": 0,
+    "images": 0,
+    "pdf_text": "A1 ينايرB2 فبرايرC3 مارسD4 أبريل\n)2026( الفترة\n0\n1\n2\n3\n4\n5\n6\n7\nUSD القيمة\nQ4 —  ٦٢٠٢Cairo القاهرة\n ٦٢٠٢Total إجمالي\n"
+  },
+  {
+    "chart": "bidi",
+    "mode": "apply",
+    "fonts": {
+      "الفترة (2026)": [
+        "Segoe UI"
+      ],
+      "يناير A1": [
+        "Segoe UI"
+      ],
+      "فبراير B2": [
+        "Segoe UI"
+      ],
+      "مارس C3": [
+        "Segoe UI"
+      ],
+      "أبريل D4": [
+        "Segoe UI"
+      ],
+      "القيمة USD": [
+        "Segoe UI"
+      ],
+      "القاهرة Cairo ٢٠٢٦ — Q4": [
+        "Segoe UI"
+      ],
+      "إجمالي Total ٢٠٢٦": [
+        "Segoe UI"
+      ]
+    },
+    "warnings": [],
+    "labels": 8,
+    "exact_pdf_hits": 0,
+    "images": 0,
+    "pdf_text": "A1 ينايرB2 فبرايرC3 مارسD4 أبريل\n)2026( الفترة\n0\n1\n2\n3\n4\n5\n6\n7\nUSD القيمة\nQ4 —  ٦٢٠٢Cairo القاهرة\n ٦٢٠٢Total إجمالي\n"
+  },
+  {
+    "chart": "bidi",
+    "mode": "qt",
+    "fonts": {},
+    "warnings": [],
+    "labels": 8,
+    "exact_pdf_hits": 0,
+    "images": 8,
+    "pdf_text": "0\n1\n2\n3\n4\n5\n6\n7\n"
+  }
+]
